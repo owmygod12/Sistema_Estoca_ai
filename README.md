@@ -1,6 +1,10 @@
 # MudEstoque — Sistema de Controle de Estoque
 
+https://github.com/user-attachments/assets/fb5016d0-42eb-4dd9-a57c-9c01cd682f4a
+
 Aplicação web desenvolvida em **Blazor Server** com **.NET 10**, **MudBlazor**, **Entity Framework Core**, **ASP.NET Core Identity** e **SQL Server** para a disciplina de Desenvolvimento Web (Persistência de Dados com C#).
+
+
 
 ## Tecnologias Utilizadas
 
