@@ -1,0 +1,230 @@
+@inject IEstoqueService EstoqueService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+            <MudIcon Icon="@Icons.Material.Filled.Tune" Color="Color.Primary" Size="Size.Small" />
+            <MudText Typo="Typo.h6">Configurar Parâmetros de Estoque</MudText>
+        </MudStack>
+    </TitleContent>
+
+    <DialogContent>
+        @if (_carregando)
+        {
+            <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="my-4" />
+        }
+        else
+        {
+            <!-- Identificação do Produto -->
+            <MudPaper Elevation="0" Class="pa-3 mb-4" Style="background: var(--mud-palette-background-grey); border-radius: 6px;">
+                <MudText Typo="Typo.subtitle2" Style="font-weight:700;">@_produtoNome</MudText>
+                @if (!string.IsNullOrEmpty(_codigoBarras))
+                {
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">Cód. Barras: @_codigoBarras</MudText>
+                }
+                <div class="d-flex align-center justify-space-between mt-2">
+                    <MudText Typo="Typo.body2">Saldo Atual em Estoque:</MudText>
+                    <MudChip T="string" Color="Color.Primary" Size="Size.Small" Variant="Variant.Filled" Style="height:22px; font-weight:700;">
+                        @_saldoAtual un
+                    </MudChip>
+                </div>
+            </MudPaper>
+
+            <EditForm EditContext="_editContext" OnValidSubmit="SalvarAsync">
+                <DataAnnotationsValidator />
+
+                <MudTabs Elevation="0" Rounded="true" ApplyEffectsToContainer="true" TabPanelsClass="pa-2">
+                    <!-- Aba 1: Parâmetros Operacionais -->
+                    <MudTabPanel Text="Parâmetros de Controle" Icon="@Icons.Material.Filled.Tune">
+                        <MudGrid Spacing="2" Class="pt-2">
+                            <MudItem xs="12" sm="6">
+                                <MudNumericField Label="Estoque Mínimo (Alerta)"
+                                                 @bind-Value="_viewModel.EstoqueMinimo"
+                                                 For="@(() => _viewModel.EstoqueMinimo)"
+                                                 Min="0"
+                                                 Variant="Variant.Outlined"
+                                                 Margin="Margin.Dense"
+                                                 Immediate="true" />
+                            </MudItem>
+
+                            <MudItem xs="12" sm="6">
+                                <MudNumericField Label="Estoque Máximo"
+                                                 @bind-Value="_viewModel.EstoqueMaximo"
+                                                 For="@(() => _viewModel.EstoqueMaximo)"
+                                                 Min="0"
+                                                 Variant="Variant.Outlined"
+                                                 Margin="Margin.Dense"
+                                                 Immediate="true" />
+                            </MudItem>
+
+                            <MudItem xs="12">
+                                <MudTextField Label="Localização no Armazém"
+                                              @bind-Value="_viewModel.Localizacao"
+                                              For="@(() => _viewModel.Localizacao)"
+                                              MaxLength="100"
+                                              Placeholder="Ex: Corredor B, Prateleira 03, Gaveta 2"
+                                              Variant="Variant.Outlined"
+                                              Margin="Margin.Dense"
+                                              Immediate="true" />
+                            </MudItem>
+                        </MudGrid>
+                    </MudTabPanel>
+
+                    <!-- Aba 2: Acerto / Inventário de Saldo Físico -->
+                    <MudTabPanel Text="Acerto de Inventário" Icon="@Icons.Material.Filled.Inventory">
+                        <MudAlert Severity="Severity.Warning" Dense="true" Class="mb-3">
+                            Ajuste de inventário altera o saldo diretamente e gera registro de auditoria contábil.
+                        </MudAlert>
+
+                        <MudGrid Spacing="2">
+                            <MudItem xs="12" sm="6">
+                                <MudNumericField Label="Novo Saldo Físico"
+                                                 @bind-Value="_novoSaldoInventario"
+                                                 Min="0"
+                                                 Variant="Variant.Outlined"
+                                                 Margin="Margin.Dense"
+                                                 Immediate="true" />
+                            </MudItem>
+
+                            <MudItem xs="12">
+                                <MudTextField Label="Motivo da Contagem / Ajuste"
+                                              @bind-Value="_motivoInventario"
+                                              Lines="2"
+                                              MaxLength="300"
+                                              Placeholder="Ex: Contagem física anual de inventário, ajuste por avaria..."
+                                              Variant="Variant.Outlined"
+                                              Margin="Margin.Dense"
+                                              Immediate="true" />
+                            </MudItem>
+                        </MudGrid>
+                    </MudTabPanel>
+                </MudTabs>
+            </EditForm>
+        }
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Cancelar" Disabled="_salvando" Size="Size.Small">
+            Cancelar
+        </MudButton>
+        <MudButton Color="Color.Primary"
+                   Variant="Variant.Filled"
+                   Size="Size.Small"
+                   Disabled="@(_salvando || _carregando || _editContext is null)"
+                   OnClick="SalvarAsync">
+            @if (_salvando)
+            {
+                <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
+                <span class="ms-2">Salvando...</span>
+            }
+            else
+            {
+                <span>Salvar Alterações</span>
+            }
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter]
+    public int ProdutoId { get; set; }
+
+    private EstoqueViewModel _viewModel = new();
+    private EditContext? _editContext;
+    private bool _salvando;
+    private bool _carregando = true;
+
+    private string? _produtoNome;
+    private string? _codigoBarras;
+    private int _saldoAtual;
+
+    // Campos de Inventário
+    private int _novoSaldoInventario;
+    private string? _motivoInventario;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            Estoque? estoque = await EstoqueService.ObterPorProdutoIdAsync(ProdutoId);
+            if (estoque is null)
+            {
+                Snackbar.Add("Registro de estoque não encontrado para o produto.", Severity.Warning);
+                MudDialog.Cancel();
+                return;
+            }
+
+            _produtoNome = estoque.Produto?.Nome;
+            _codigoBarras = estoque.Produto?.CodigoBarras;
+            _saldoAtual = estoque.QuantidadeAtual;
+            _novoSaldoInventario = estoque.QuantidadeAtual;
+
+            _viewModel = EstoqueViewModel.DaEntidade(estoque);
+            _editContext = new EditContext(_viewModel);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("Erro ao carregar estoque: " + ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _carregando = false;
+        }
+    }
+
+    private async Task SalvarAsync()
+    {
+        if (_editContext is null || _salvando || !_editContext.Validate()) return;
+
+        if (_viewModel.EstoqueMaximo < _viewModel.EstoqueMinimo)
+        {
+            Snackbar.Add("O estoque máximo deve ser maior ou igual ao estoque mínimo.", Severity.Warning);
+            return;
+        }
+
+        _salvando = true;
+        try
+        {
+            // 1. Atualiza parâmetros operacionais
+            await EstoqueService.AtualizarParametrosAsync(
+                _viewModel.ProdutoId,
+                _viewModel.EstoqueMinimo,
+                _viewModel.EstoqueMaximo,
+                _viewModel.Localizacao);
+
+            // 2. Se o usuário alterou o saldo na aba de inventário, aplica o ajuste
+            if (_novoSaldoInventario != _saldoAtual)
+            {
+                if (string.IsNullOrWhiteSpace(_motivoInventario))
+                {
+                    Snackbar.Add("Para alterar o saldo físico, informe o motivo do ajuste de inventário.", Severity.Warning);
+                    _salvando = false;
+                    return;
+                }
+
+                await EstoqueService.AjustarSaldoAsync(_viewModel.ProdutoId, _novoSaldoInventario, _motivoInventario);
+            }
+
+            Snackbar.Add("Parâmetros de estoque atualizados com sucesso!", Severity.Success);
+            MudDialog.Close(DialogResult.Ok(true));
+        }
+        catch (InvalidOperationException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Warning);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("Erro ao salvar parâmetros: " + ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _salvando = false;
+        }
+    }
+
+    private void Cancelar() => MudDialog.Cancel();
+}

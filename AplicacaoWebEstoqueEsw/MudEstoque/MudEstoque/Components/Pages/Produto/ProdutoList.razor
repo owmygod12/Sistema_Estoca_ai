@@ -1,0 +1,207 @@
+@page "/produtos"
+@attribute [Authorize]
+@inject IProdutoService ProdutoService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Produtos — MudEstoque</PageTitle>
+
+<MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4" Spacing="2">
+    <MudStack Spacing="0" Style="flex:1;">
+        <MudText Typo="Typo.h5">Produtos</MudText>
+        <MudText Typo="Typo.body2" Color="Color.Secondary">
+            Gerencie os itens, preços e vínculos de estoque.
+        </MudText>
+    </MudStack>
+    <MudButton Variant="Variant.Filled"
+               Color="Color.Primary"
+               Size="Size.Small"
+               StartIcon="@Icons.Material.Filled.Add"
+               OnClick="NovaAsync">
+        Novo produto
+    </MudButton>
+</MudStack>
+
+<MudDataGrid T="Produto"
+             Items="_produtos"
+             Loading="_carregando"
+             Hover="true"
+             Dense="true"
+             Striped="true"
+             Elevation="0"
+             Style="border: 1px solid var(--mud-palette-divider); border-radius: 8px; overflow:hidden;"
+             SortMode="SortMode.Single"
+             Filterable="false">
+
+    <Columns>
+        <PropertyColumn Property="p => p.Nome" Title="Nome" />
+        <PropertyColumn Property="p => p.CodigoBarras" Title="Código de Barras" Sortable="false" CellStyle="width:150px;" />
+        <PropertyColumn Property="p => p.Categoria != null ? p.Categoria.Nome : string.Empty" Title="Categoria" CellStyle="width:150px;" />
+        <PropertyColumn Property="p => p.Fornecedor != null ? p.Fornecedor.RazaoSocial : string.Empty" Title="Fornecedor" CellStyle="width:180px;" />
+        <PropertyColumn Property="p => p.PrecoUnitario" Title="Preço Unit." Format="C2" CellStyle="width:120px; text-align:right;" HeaderStyle="text-align:right;" />
+        <TemplateColumn Title="Situação" Sortable="false" CellStyle="width:110px;">
+            <CellTemplate>
+                @if (context.Item.Ativo)
+                {
+                    <MudChip T="string"
+                             Color="Color.Success"
+                             Size="Size.Small"
+                             Variant="Variant.Filled"
+                             Style="height:20px; font-size:.7rem;">
+                        Ativo
+                    </MudChip>
+                }
+                else
+                {
+                    <MudChip T="string"
+                             Color="Color.Default"
+                             Size="Size.Small"
+                             Variant="Variant.Filled"
+                             Style="height:20px; font-size:.7rem;">
+                        Inativo
+                    </MudChip>
+                }
+            </CellTemplate>
+        </TemplateColumn>
+        <TemplateColumn Title="" Sortable="false" CellStyle="width:88px; text-align:right;">
+            <CellTemplate>
+                <MudTooltip Text="Editar produto">
+                    <MudIconButton Icon="@Icons.Material.Outlined.Edit"
+                                   Size="Size.Small"
+                                   Color="Color.Primary"
+                                   OnClick="() => EditarAsync(context.Item)" />
+                </MudTooltip>
+                <MudTooltip Text="Excluir produto">
+                    <MudIconButton Icon="@Icons.Material.Outlined.Delete"
+                                   Size="Size.Small"
+                                   Color="Color.Error"
+                                   OnClick="() => ExcluirAsync(context.Item)" />
+                </MudTooltip>
+            </CellTemplate>
+        </TemplateColumn>
+    </Columns>
+
+    <NoRecordsContent>
+        <MudStack AlignItems="AlignItems.Center" Class="py-8" Spacing="2">
+            <MudIcon Icon="@Icons.Material.Outlined.Inventory"
+                     Size="Size.Large"
+                     Color="Color.Secondary"
+                     Style="font-size:3rem;" />
+            <MudText Typo="Typo.body1" Color="Color.Secondary">
+                Nenhum produto cadastrado.
+            </MudText>
+            <MudButton Variant="Variant.Text"
+                       Color="Color.Primary"
+                       Size="Size.Small"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="NovaAsync">
+                Cadastrar primeiro produto
+            </MudButton>
+        </MudStack>
+    </NoRecordsContent>
+
+    <LoadingContent>
+        <MudStack AlignItems="AlignItems.Center" Class="py-6">
+            <MudProgressCircular Color="Color.Primary" Size="Size.Small" Indeterminate="true" />
+            <MudText Typo="Typo.body2" Color="Color.Secondary">Carregando...</MudText>
+        </MudStack>
+    </LoadingContent>
+
+    <PagerContent>
+        <MudDataGridPager T="Produto"
+                          RowsPerPageString="Por página:"
+                          InfoFormat="{first_item}-{last_item} de {all_items}" />
+    </PagerContent>
+</MudDataGrid>
+
+@code {
+    private List<Produto> _produtos = [];
+    private bool _carregando;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CarregarAsync();
+    }
+
+    private async Task CarregarAsync()
+    {
+        _carregando = true;
+        try
+        {
+            IEnumerable<Produto> produtos = await ProdutoService.ListarTodosAsync();
+            _produtos = produtos.ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("Erro ao carregar os produtos: " + ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _carregando = false;
+        }
+    }
+
+    private async Task NovaAsync()
+    {
+        await AbrirDialogoAsync(0, "Novo produto");
+    }
+
+    private async Task EditarAsync(Produto produto)
+    {
+        await AbrirDialogoAsync(produto.Id, "Editar produto");
+    }
+
+    private async Task AbrirDialogoAsync(int id, string titulo)
+    {
+        DialogParameters<ProdutoDialog> parametros = new()
+        {
+            { d => d.Id, id }
+        };
+
+        DialogOptions opcoes = new()
+        {
+            MaxWidth = MaxWidth.Medium,
+            FullWidth = true,
+            CloseButton = true,
+            BackdropClick = false
+        };
+
+        IDialogReference dialogo = await DialogService.ShowAsync<ProdutoDialog>(titulo, parametros, opcoes);
+        DialogResult? resultado = await dialogo.Result;
+
+        if (resultado is not null && !resultado.Canceled)
+        {
+            await CarregarAsync();
+        }
+    }
+
+    private async Task ExcluirAsync(Produto produto)
+    {
+        bool? confirmou = await DialogService.ShowMessageBoxAsync(
+            "Excluir produto",
+            $"Excluir \"{produto.Nome}\" definitivamente? Esta ação não pode ser desfeita.",
+            yesText: "Excluir",
+            cancelText: "Cancelar");
+
+        if (confirmou != true) return;
+
+        try
+        {
+            bool excluiu = await ProdutoService.ExcluirAsync(produto.Id);
+            Snackbar.Add(excluiu
+                ? "Produto excluído com sucesso."
+                : "Este produto não existe mais.",
+                excluiu ? Severity.Success : Severity.Warning);
+
+            await CarregarAsync();
+        }
+        catch (InvalidOperationException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Warning);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("Erro inesperado ao excluir: " + ex.Message, Severity.Error);
+        }
+    }
+}

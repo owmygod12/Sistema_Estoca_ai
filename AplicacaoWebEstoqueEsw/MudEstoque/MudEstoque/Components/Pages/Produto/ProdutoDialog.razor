@@ -1,0 +1,235 @@
+@inject IProdutoService ProdutoService
+@inject ICategoriaService CategoriaService
+@inject IFornecedorService FornecedorService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+            <MudIcon Icon="@(_viewModel.EmEdicao ? Icons.Material.Outlined.Edit : Icons.Material.Outlined.AddBox)"
+                     Color="Color.Primary"
+                     Size="Size.Small" />
+            <MudText Typo="Typo.h6">
+                @(_viewModel.EmEdicao ? "Editar Produto" : "Novo Produto")
+            </MudText>
+        </MudStack>
+    </TitleContent>
+
+    <DialogContent>
+        @if (_editContext is null || _carregandoListas)
+        {
+            <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="my-4" />
+        }
+        else
+        {
+            <EditForm EditContext="_editContext" OnValidSubmit="SalvarAsync">
+                <DataAnnotationsValidator />
+
+                <MudGrid Spacing="2">
+                    <MudItem xs="12" md="8">
+                        <MudTextField Label="Nome"
+                                      @bind-Value="_viewModel.Nome"
+                                      For="@(() => _viewModel.Nome)"
+                                      MaxLength="100"
+                                      Variant="Variant.Outlined"
+                                      Margin="Margin.Dense"
+                                      Immediate="true" />
+                    </MudItem>
+
+                    <MudItem xs="12" md="4">
+                        <MudTextField Label="Código de Barras"
+                                      @bind-Value="_viewModel.CodigoBarras"
+                                      For="@(() => _viewModel.CodigoBarras)"
+                                      MaxLength="50"
+                                      Variant="Variant.Outlined"
+                                      Margin="Margin.Dense"
+                                      Immediate="true" />
+                    </MudItem>
+
+                    <MudItem xs="12" md="4">
+                        <MudNumericField Label="Preço Unitário"
+                                         @bind-Value="_viewModel.PrecoUnitario"
+                                         For="@(() => _viewModel.PrecoUnitario)"
+                                         Format="N2"
+                                         Culture="@_culturaPtBr"
+                                         Min="0.00m"
+                                         Variant="Variant.Outlined"
+                                         Margin="Margin.Dense"
+                                         Immediate="true" />
+                    </MudItem>
+
+                    <MudItem xs="12" md="4">
+                        <MudSelect T="int"
+                                   Label="Categoria"
+                                   @bind-Value="_viewModel.CategoriaId"
+                                   For="@(() => _viewModel.CategoriaId)"
+                                   Variant="Variant.Outlined"
+                                   Margin="Margin.Dense"
+                                   Dense="true">
+                            <MudSelectItem Value="0" Disabled="true">Selecione uma categoria...</MudSelectItem>
+                            @foreach (var cat in _categorias)
+                            {
+                                <MudSelectItem Value="@cat.Id">@cat.Nome</MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+
+                    <MudItem xs="12" md="4">
+                        <MudSelect T="int"
+                                   Label="Fornecedor"
+                                   @bind-Value="_viewModel.FornecedorId"
+                                   For="@(() => _viewModel.FornecedorId)"
+                                   Variant="Variant.Outlined"
+                                   Margin="Margin.Dense"
+                                   Dense="true">
+                            <MudSelectItem Value="0" Disabled="true">Selecione um fornecedor...</MudSelectItem>
+                            @foreach (var forn in _fornecedores)
+                            {
+                                <MudSelectItem Value="@forn.Id">@forn.RazaoSocial</MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudTextField Label="Descrição"
+                                      @bind-Value="_viewModel.Descricao"
+                                      For="@(() => _viewModel.Descricao)"
+                                      Lines="3"
+                                      MaxLength="500"
+                                      Variant="Variant.Outlined"
+                                      Margin="Margin.Dense"
+                                      Immediate="true" />
+                    </MudItem>
+
+                    <MudItem xs="12">
+                        <MudCheckBox @bind-Value="_viewModel.Ativo"
+                                     Label="Produto ativo"
+                                     Color="Color.Primary"
+                                     Dense="true" />
+                    </MudItem>
+                </MudGrid>
+            </EditForm>
+        }
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Cancelar"
+                   Disabled="_salvando"
+                   Size="Size.Small">
+            Cancelar
+        </MudButton>
+        <MudButton Color="Color.Primary"
+                   Variant="Variant.Filled"
+                   Size="Size.Small"
+                   Disabled="@(_salvando || _editContext is null || _carregandoListas)"
+                   OnClick="SalvarAsync">
+            @if (_salvando)
+            {
+                <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
+                <span class="ms-2">Salvando...</span>
+            }
+            else
+            {
+                <span>Salvar</span>
+            }
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter]
+    public int Id { get; set; }
+
+    private ProdutoViewModel _viewModel = new();
+    private EditContext? _editContext;
+    private bool _salvando;
+    private bool _carregandoListas = true;
+
+    private List<Categoria> _categorias = [];
+    private List<Fornecedor> _fornecedores = [];
+    private readonly System.Globalization.CultureInfo _culturaPtBr = new("pt-BR");
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var taskCategorias = CategoriaService.ListarTodosAsync();
+            var taskFornecedores = FornecedorService.ListarTodosAsync();
+
+            await Task.WhenAll(taskCategorias, taskFornecedores);
+
+            _categorias = (await taskCategorias).Where(c => c.Ativo || c.Id == _viewModel.CategoriaId).ToList();
+            _fornecedores = (await taskFornecedores).Where(f => f.Ativo || f.Id == _viewModel.FornecedorId).ToList();
+
+            if (Id != 0)
+            {
+                Produto? produto = await ProdutoService.ObterPorIdAsync(Id);
+                if (produto is null)
+                {
+                    Snackbar.Add("Este produto não existe mais.", Severity.Warning);
+                    MudDialog.Cancel();
+                    return;
+                }
+
+                _viewModel = ProdutoViewModel.DaEntidade(produto);
+            }
+
+            _editContext = new EditContext(_viewModel);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("Erro ao carregar dados do formulário: " + ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _carregandoListas = false;
+        }
+    }
+
+    private async Task SalvarAsync()
+    {
+        if (_editContext is null || _salvando || !_editContext.Validate()) return;
+
+        _salvando = true;
+        try
+        {
+            Produto produto = _viewModel.ParaEntidade();
+
+            if (_viewModel.EmEdicao)
+            {
+                bool alterou = await ProdutoService.AlterarAsync(produto);
+                if (!alterou)
+                {
+                    Snackbar.Add("Este produto não existe mais.", Severity.Warning);
+                    MudDialog.Cancel();
+                    return;
+                }
+                Snackbar.Add("Produto atualizado com sucesso!", Severity.Success);
+            }
+            else
+            {
+                await ProdutoService.AdicionarAsync(produto);
+                Snackbar.Add("Produto cadastrado com sucesso!", Severity.Success);
+            }
+
+            MudDialog.Close(DialogResult.Ok(true));
+        }
+        catch (InvalidOperationException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Warning);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("Erro ao salvar: " + ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _salvando = false;
+        }
+    }
+
+    private void Cancelar() => MudDialog.Cancel();
+}

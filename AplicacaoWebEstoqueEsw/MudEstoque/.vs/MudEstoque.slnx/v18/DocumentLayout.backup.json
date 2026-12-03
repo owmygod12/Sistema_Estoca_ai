@@ -1,0 +1,277 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\data\\estoquedbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\data\\estoquedbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\services\\implementations\\fornecedorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\services\\implementations\\fornecedorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\services\\implementations\\produtoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\services\\implementations\\produtoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\services\\implementations\\categoriaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\services\\implementations\\categoriaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\services\\interfaces\\iprodutoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\services\\interfaces\\iprodutoservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\services\\interfaces\\icategoriaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\services\\interfaces\\icategoriaservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\services\\interfaces\\ifornecedorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\services\\interfaces\\ifornecedorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\models\\fornecedor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\models\\fornecedor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\models\\movimentacaoestoque.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\models\\movimentacaoestoque.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\models\\produto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\models\\produto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\models\\estoque.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\models\\estoque.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\models\\enums\\tipomovimentacao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\models\\enums\\tipomovimentacao.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\models\\categoria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\models\\categoria.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|c:\\users\\usuario\\documents\\desenvolvimento web\\desenvolvimento-web\\aplicacaowebestoqueesw\\mudestoque\\mudestoque\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{904AB6ED-454D-33E4-5BCF-2CB35628E55D}|MudEstoque\\MudEstoque.csproj|solutionrelative:mudestoque\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "FornecedorService.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\implementations\\FornecedorService.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Services\\implementations\\FornecedorService.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\implementations\\FornecedorService.cs",
+              "RelativeToolTip": "MudEstoque\\Services\\implementations\\FornecedorService.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAA9wAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T23:15:58.21Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CategoriaService.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\implementations\\CategoriaService.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Services\\implementations\\CategoriaService.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\implementations\\CategoriaService.cs",
+              "RelativeToolTip": "MudEstoque\\Services\\implementations\\CategoriaService.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAwwEQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T23:11:24.953Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "EstoqueDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Data\\EstoqueDbContext.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Data\\EstoqueDbContext.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Data\\EstoqueDbContext.cs",
+              "RelativeToolTip": "MudEstoque\\Data\\EstoqueDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-23T00:41:51.738Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ProdutoService.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\implementations\\ProdutoService.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Services\\implementations\\ProdutoService.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\implementations\\ProdutoService.cs",
+              "RelativeToolTip": "MudEstoque\\Services\\implementations\\ProdutoService.cs",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAmwAcAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T23:11:53.067Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "IProdutoService.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\Interfaces\\IProdutoService.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Services\\Interfaces\\IProdutoService.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\Interfaces\\IProdutoService.cs",
+              "RelativeToolTip": "MudEstoque\\Services\\Interfaces\\IProdutoService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T22:54:45.091Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "IFornecedorService.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\Interfaces\\IFornecedorService.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Services\\Interfaces\\IFornecedorService.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\Interfaces\\IFornecedorService.cs",
+              "RelativeToolTip": "MudEstoque\\Services\\Interfaces\\IFornecedorService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T22:54:25.803Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ICategoriaService.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\Interfaces\\ICategoriaService.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Services\\Interfaces\\ICategoriaService.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Services\\Interfaces\\ICategoriaService.cs",
+              "RelativeToolTip": "MudEstoque\\Services\\Interfaces\\ICategoriaService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T22:53:14.316Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Program.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Program.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Program.cs",
+              "RelativeToolTip": "MudEstoque\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-29T22:45:30.121Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "MovimentacaoEstoque.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\MovimentacaoEstoque.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Models\\MovimentacaoEstoque.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\MovimentacaoEstoque.cs",
+              "RelativeToolTip": "MudEstoque\\Models\\MovimentacaoEstoque.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-16T00:45:09.832Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Fornecedor.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\Fornecedor.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Models\\Fornecedor.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\Fornecedor.cs",
+              "RelativeToolTip": "MudEstoque\\Models\\Fornecedor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-16T00:44:40.114Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Produto.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\Produto.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Models\\Produto.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\Produto.cs",
+              "RelativeToolTip": "MudEstoque\\Models\\Produto.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAgwB4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-16T00:43:42.821Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Estoque.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\Estoque.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Models\\Estoque.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\Estoque.cs",
+              "RelativeToolTip": "MudEstoque\\Models\\Estoque.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-16T00:44:06.419Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "TipoMovimentacao.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\Enums\\TipoMovimentacao.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Models\\Enums\\TipoMovimentacao.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\Enums\\TipoMovimentacao.cs",
+              "RelativeToolTip": "MudEstoque\\Models\\Enums\\TipoMovimentacao.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-16T00:45:29.001Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Categoria.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\Categoria.cs",
+              "RelativeDocumentMoniker": "MudEstoque\\Models\\Categoria.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\Models\\Categoria.cs",
+              "RelativeToolTip": "MudEstoque\\Models\\Categoria.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-16T00:43:22.399Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\appsettings.json",
+              "RelativeDocumentMoniker": "MudEstoque\\appsettings.json",
+              "ToolTip": "C:\\Users\\USUARIO\\Documents\\Desenvolvimento web\\Desenvolvimento-Web\\AplicacaoWebEstoqueEsw\\MudEstoque\\MudEstoque\\appsettings.json",
+              "RelativeToolTip": "MudEstoque\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAB9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-10-22T23:08:23.255Z",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

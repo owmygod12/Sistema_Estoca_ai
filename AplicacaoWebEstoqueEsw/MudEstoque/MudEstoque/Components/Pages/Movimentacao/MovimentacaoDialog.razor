@@ -1,0 +1,238 @@
+@inject IMovimentacaoEstoqueService MovimentacaoService
+@inject IEstoqueService EstoqueService
+@inject IProdutoService ProdutoService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+            <MudIcon Icon="@(_tipoMovimentacao == TipoMovimentacao.Entrada ? Icons.Material.Filled.ArrowCircleDown : Icons.Material.Filled.ArrowCircleUp)"
+                     Color="@(_tipoMovimentacao == TipoMovimentacao.Entrada ? Color.Success : Color.Error)"
+                     Size="Size.Small" />
+            <MudText Typo="Typo.h6">
+                @(_tipoMovimentacao == TipoMovimentacao.Entrada ? "Registrar Entrada de Estoque" : "Registrar Saída de Estoque")
+            </MudText>
+        </MudStack>
+    </TitleContent>
+
+    <DialogContent>
+        @if (_editContext is null || _carregando)
+        {
+            <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="my-4" />
+        }
+        else
+        {
+            <EditForm EditContext="_editContext" OnValidSubmit="SalvarAsync">
+                <DataAnnotationsValidator />
+
+                <MudGrid Spacing="2">
+                    <!-- Alternador de Tipo de Movimentação -->
+                    <MudItem xs="12">
+                        <MudRadioGroup @bind-Value="_tipoMovimentacao" T="TipoMovimentacao" Class="d-flex justify-center mb-2">
+                            <MudRadio Value="TipoMovimentacao.Entrada" Color="Color.Success" Dense="true">
+                                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                                    <MudIcon Icon="@Icons.Material.Filled.AddCircleOutline" Color="Color.Success" Size="Size.Small" />
+                                    <MudText Typo="Typo.body2">Entrada (+)</MudText>
+                                </MudStack>
+                            </MudRadio>
+                            <MudRadio Value="TipoMovimentacao.Saida" Color="Color.Error" Dense="true" Class="ml-4">
+                                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                                    <MudIcon Icon="@Icons.Material.Filled.RemoveCircleOutline" Color="Color.Error" Size="Size.Small" />
+                                    <MudText Typo="Typo.body2">Saída (-)</MudText>
+                                </MudStack>
+                            </MudRadio>
+                        </MudRadioGroup>
+                    </MudItem>
+
+                    <!-- Seleção do Produto -->
+                    <MudItem xs="12">
+                        <MudSelect T="int"
+                                   Label="Produto"
+                                   Value="_viewModel.ProdutoId"
+                                   ValueChanged="OnProdutoSelecionadoAsync"
+                                   For="@(() => _viewModel.ProdutoId)"
+                                   Variant="Variant.Outlined"
+                                   Margin="Margin.Dense"
+                                   Dense="true"
+                                   Disabled="@(ProdutoIdBloqueado.HasValue)">
+                            <MudSelectItem Value="0" Disabled="true">Selecione o produto...</MudSelectItem>
+                            @foreach (var prod in _produtos)
+                            {
+                                <MudSelectItem Value="@prod.Id">@prod.Nome @(!string.IsNullOrEmpty(prod.CodigoBarras) ? $"({prod.CodigoBarras})" : "")</MudSelectItem>
+                            }
+                        </MudSelect>
+                    </MudItem>
+
+                    <!-- Informação de Saldo Atual Disponível -->
+                    @if (_viewModel.ProdutoId > 0)
+                    {
+                        <MudItem xs="12">
+                            <MudPaper Elevation="0" Class="pa-2 d-flex align-center justify-space-between"
+                                      Style="background: var(--mud-palette-background-grey); border-radius: 4px;">
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">Saldo Físico Atual:</MudText>
+                                <MudChip T="string" Size="Size.Small" Color="@(_saldoDisponivel > 0 ? Color.Success : Color.Error)" Variant="Variant.Filled" Style="height:20px; font-size:.7rem;">
+                                    @_saldoDisponivel un
+                                </MudChip>
+                            </MudPaper>
+                        </MudItem>
+                    }
+
+                    <!-- Quantidade -->
+                    <MudItem xs="12">
+                        <MudNumericField Label="Quantidade"
+                                         @bind-Value="_viewModel.Quantidade"
+                                         For="@(() => _viewModel.Quantidade)"
+                                         Min="1"
+                                         Variant="Variant.Outlined"
+                                         Margin="Margin.Dense"
+                                         Immediate="true" />
+                    </MudItem>
+
+                    <!-- Observação / Motivo -->
+                    <MudItem xs="12">
+                        <MudTextField Label="Observação / Justificativa"
+                                      @bind-Value="_viewModel.Observacao"
+                                      For="@(() => _viewModel.Observacao)"
+                                      Lines="2"
+                                      MaxLength="500"
+                                      Placeholder="Ex: Compra NF 1234, Requisição Interna, Perda..."
+                                      Variant="Variant.Outlined"
+                                      Margin="Margin.Dense"
+                                      Immediate="true" />
+                    </MudItem>
+                </MudGrid>
+            </EditForm>
+        }
+    </DialogContent>
+
+    <DialogActions>
+        <MudButton OnClick="Cancelar" Disabled="_salvando" Size="Size.Small">
+            Cancelar
+        </MudButton>
+        <MudButton Color="@(_tipoMovimentacao == TipoMovimentacao.Entrada ? Color.Success : Color.Error)"
+                   Variant="Variant.Filled"
+                   Size="Size.Small"
+                   Disabled="@(_salvando || _editContext is null || _carregando)"
+                   OnClick="SalvarAsync">
+            @if (_salvando)
+            {
+                <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
+                <span class="ms-2">Registrando...</span>
+            }
+            else
+            {
+                <span>@(_tipoMovimentacao == TipoMovimentacao.Entrada ? "Confirmar Entrada" : "Confirmar Saída")</span>
+            }
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter]
+    public int? ProdutoIdBloqueado { get; set; }
+
+    [Parameter]
+    public TipoMovimentacao TipoInicial { get; set; } = TipoMovimentacao.Entrada;
+
+    private MovimentacaoEstoqueViewModel _viewModel = new();
+    private EditContext? _editContext;
+    private TipoMovimentacao _tipoMovimentacao = TipoMovimentacao.Entrada;
+    private bool _salvando;
+    private bool _carregando = true;
+    private int _saldoDisponivel;
+
+    private List<Produto> _produtos = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _tipoMovimentacao = TipoInicial;
+            _produtos = (await ProdutoService.ListarTodosAsync()).Where(p => p.Ativo).ToList();
+
+            if (ProdutoIdBloqueado.HasValue && ProdutoIdBloqueado.Value > 0)
+            {
+                _viewModel.ProdutoId = ProdutoIdBloqueado.Value;
+                await AtualizarSaldoProdutoAsync(_viewModel.ProdutoId);
+            }
+
+            _viewModel.TipoMovimentacao = _tipoMovimentacao;
+            _editContext = new EditContext(_viewModel);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("Erro ao preparar diálogo de movimentação: " + ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _carregando = false;
+        }
+    }
+
+    private async Task OnProdutoSelecionadoAsync(int produtoId)
+    {
+        _viewModel.ProdutoId = produtoId;
+        await AtualizarSaldoProdutoAsync(produtoId);
+    }
+
+    private async Task AtualizarSaldoProdutoAsync(int produtoId)
+    {
+        if (produtoId > 0)
+        {
+            Estoque? estoque = await EstoqueService.ObterPorProdutoIdAsync(produtoId);
+            _saldoDisponivel = estoque?.QuantidadeAtual ?? 0;
+        }
+        else
+        {
+            _saldoDisponivel = 0;
+        }
+    }
+
+    private async Task SalvarAsync()
+    {
+        _viewModel.TipoMovimentacao = _tipoMovimentacao;
+
+        if (_editContext is null || _salvando || !_editContext.Validate()) return;
+
+        if (_tipoMovimentacao == TipoMovimentacao.Saida && _viewModel.Quantidade > _saldoDisponivel)
+        {
+            Snackbar.Add($"Saldo insuficiente para saída! Disponível: {_saldoDisponivel}, Solicitado: {_viewModel.Quantidade}.", Severity.Warning);
+            return;
+        }
+
+        _salvando = true;
+        try
+        {
+            if (_tipoMovimentacao == TipoMovimentacao.Entrada)
+            {
+                await MovimentacaoService.RegistrarEntradaAsync(_viewModel.ProdutoId, _viewModel.Quantidade, _viewModel.Observacao);
+                Snackbar.Add("Entrada de estoque registrada com sucesso!", Severity.Success);
+            }
+            else
+            {
+                await MovimentacaoService.RegistrarSaidaAsync(_viewModel.ProdutoId, _viewModel.Quantidade, _viewModel.Observacao);
+                Snackbar.Add("Saída de estoque registrada com sucesso!", Severity.Success);
+            }
+
+            MudDialog.Close(DialogResult.Ok(true));
+        }
+        catch (InvalidOperationException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Warning);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("Erro ao registrar movimentação: " + ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _salvando = false;
+        }
+    }
+
+    private void Cancelar() => MudDialog.Cancel();
+}
+

@@ -1,0 +1,179 @@
+@page "/register"
+@page "/Account/Register"
+@inject UserManager<ApplicationUser> UserManager
+@inject ILoginTokenService TokenService
+@inject NavigationManager NavigationManager
+@inject ISnackbar Snackbar
+
+<PageTitle>Cadastro de Usuário - MudEstoque</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small" Class="d-flex align-center justify-center min-vh-80" Style="min-height: 80vh;">
+    <MudCard Elevation="4" Class="pa-6 rounded-lg w-100" Style="max-width: 480px;">
+        <MudCardHeader Class="flex-column align-center text-center pb-2">
+            <MudAvatar Color="Color.Primary" Size="Size.Large" Class="mb-3">
+                <MudIcon Icon="@Icons.Material.Filled.PersonAdd" Size="Size.Large" />
+            </MudAvatar>
+            <MudText Typo="Typo.h5" Style="font-weight: 700;">Criar Nova Conta</MudText>
+            <MudText Typo="Typo.body2" Color="Color.Secondary">Preencha os dados abaixo para se cadastrar</MudText>
+        </MudCardHeader>
+
+        <MudCardContent>
+            @if (!string.IsNullOrEmpty(_errorMessage))
+            {
+                <MudAlert Severity="Severity.Error" Variant="Variant.Filled" Class="mb-4" ShowCloseIcon="true" CloseIconClicked="() => _errorMessage = null">
+                    @_errorMessage
+                </MudAlert>
+            }
+
+            <EditForm Model="@_registerModel" OnValidSubmit="HandleRegisterAsync">
+                <DataAnnotationsValidator />
+
+                <MudStack Spacing="3">
+                    <MudTextField @bind-Value="_registerModel.NomeCompleto"
+                                  For="@(() => _registerModel.NomeCompleto)"
+                                  Label="Nome Completo"
+                                  Variant="Variant.Outlined"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Badge"
+                                  Immediate="true"
+                                  Disabled="_isSubmitting" />
+
+                    <MudTextField @bind-Value="_registerModel.Email"
+                                  For="@(() => _registerModel.Email)"
+                                  Label="E-mail"
+                                  Variant="Variant.Outlined"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.Email"
+                                  Immediate="true"
+                                  Disabled="_isSubmitting" />
+
+                    <MudTextField @bind-Value="_registerModel.Password"
+                                  For="@(() => _registerModel.Password)"
+                                  Label="Senha (mínimo 6 caracteres)"
+                                  Variant="Variant.Outlined"
+                                  InputType="@_passwordInputType"
+                                  Adornment="Adornment.End"
+                                  AdornmentIcon="@_passwordInputIcon"
+                                  OnAdornmentClick="TogglePasswordVisibility"
+                                  Immediate="true"
+                                  Disabled="_isSubmitting" />
+
+                    <MudTextField @bind-Value="_registerModel.ConfirmPassword"
+                                  For="@(() => _registerModel.ConfirmPassword)"
+                                  Label="Confirmar Senha"
+                                  Variant="Variant.Outlined"
+                                  InputType="@_passwordInputType"
+                                  Adornment="Adornment.Start"
+                                  AdornmentIcon="@Icons.Material.Filled.LockReset"
+                                  Immediate="true"
+                                  Disabled="_isSubmitting" />
+
+                    <MudButton ButtonType="ButtonType.Submit"
+                               Variant="Variant.Filled"
+                               Color="Color.Primary"
+                               Size="Size.Large"
+                               FullWidth="true"
+                               Disabled="_isSubmitting"
+                               Class="mt-2"
+                               StartIcon="@(_isSubmitting ? null : Icons.Material.Filled.HowToReg)">
+                        @if (_isSubmitting)
+                        {
+                            <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
+                            <MudText Class="ms-2">Cadastrando...</MudText>
+                        }
+                        else
+                        {
+                            <MudText>Cadastrar</MudText>
+                        }
+                    </MudButton>
+                </MudStack>
+            </EditForm>
+
+            <MudDivider Class="my-4" />
+
+            <div class="text-center">
+                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                    Já possui uma conta?
+                    <MudLink Href="/login" Color="Color.Primary" Style="font-weight: 600;">
+                        Fazer Login
+                    </MudLink>
+                </MudText>
+            </div>
+        </MudCardContent>
+    </MudCard>
+</MudContainer>
+
+@code {
+    private RegisterViewModel _registerModel = new();
+    private bool _isSubmitting = false;
+    private string? _errorMessage;
+
+    private bool _showPassword = false;
+    private InputType _passwordInputType = InputType.Password;
+    private string _passwordInputIcon = Icons.Material.Filled.VisibilityOff;
+
+    private void TogglePasswordVisibility()
+    {
+        if (_showPassword)
+        {
+            _showPassword = false;
+            _passwordInputIcon = Icons.Material.Filled.VisibilityOff;
+            _passwordInputType = InputType.Password;
+        }
+        else
+        {
+            _showPassword = true;
+            _passwordInputIcon = Icons.Material.Filled.Visibility;
+            _passwordInputType = InputType.Text;
+        }
+    }
+
+    private async Task HandleRegisterAsync()
+    {
+        _isSubmitting = true;
+        _errorMessage = null;
+
+        try
+        {
+            var existingUser = await UserManager.FindByEmailAsync(_registerModel.Email);
+            if (existingUser != null)
+            {
+                _errorMessage = "Já existe uma conta cadastrada com este e-mail.";
+                _isSubmitting = false;
+                return;
+            }
+
+            var newUser = new ApplicationUser
+            {
+                UserName = _registerModel.Email,
+                Email = _registerModel.Email,
+                NomeCompleto = _registerModel.NomeCompleto,
+                EmailConfirmed = true,
+                Ativo = true,
+                DataCadastro = DateTime.UtcNow
+            };
+
+            var result = await UserManager.CreateAsync(newUser, _registerModel.Password);
+            if (!result.Succeeded)
+            {
+                _errorMessage = string.Join(" ", result.Errors.Select(e => e.Description));
+                _isSubmitting = false;
+                return;
+            }
+
+            // Associar à role padrão 'Operador'
+            await UserManager.AddToRoleAsync(newUser, "Operador");
+
+            Snackbar.Add("Conta criada com sucesso! Entrando no sistema...", Severity.Success);
+
+            // Realiza login automático através do endpoint HTTP
+            string token = TokenService.GenerateToken(newUser.Id, rememberMe: true);
+            NavigationManager.NavigateTo($"/account/complete-login?userId={Uri.EscapeDataString(newUser.Id)}&token={Uri.EscapeDataString(token)}&returnUrl=/", forceLoad: true);
+        }
+        catch (Exception ex)
+        {
+            _errorMessage = $"Ocorreu um erro durante o cadastro: {ex.Message}";
+            _isSubmitting = false;
+        }
+    }
+}

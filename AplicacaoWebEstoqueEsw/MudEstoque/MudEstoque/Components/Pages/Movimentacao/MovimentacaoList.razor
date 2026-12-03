@@ -1,0 +1,216 @@
+@page "/movimentacoes"
+@attribute [Authorize]
+@using MudEstoque.Models.Enums
+@inject IMovimentacaoEstoqueService MovimentacaoService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Movimentações — MudEstoque</PageTitle>
+
+<!-- Breadcrumbs de navegação contextual -->
+<MudBreadcrumbs Items="_breadcrumbs" Class="pa-0 mb-3" />
+
+<!-- Cabeçalho com KPIs rápidos -->
+<MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4" Spacing="2">
+    <MudStack Spacing="0" Style="flex:1;">
+        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
+            <MudText Typo="Typo.h5">Movimentações de Estoque</MudText>
+            <MudChip T="string" Color="Color.Primary" Size="Size.Small" Variant="Variant.Filled" Style="height:22px; font-size:.75rem;">
+                @_movimentacoes.Count registros
+            </MudChip>
+            <MudChip T="string" Color="Color.Success" Size="Size.Small" Variant="Variant.Outlined" Style="height:22px; font-size:.75rem;">
+                Entradas: @_movimentacoes.Count(m => m.TipoMovimentacao == TipoMovimentacao.Entrada)
+            </MudChip>
+            <MudChip T="string" Color="Color.Error" Size="Size.Small" Variant="Variant.Outlined" Style="height:22px; font-size:.75rem;">
+                Saídas: @_movimentacoes.Count(m => m.TipoMovimentacao == TipoMovimentacao.Saida)
+            </MudChip>
+        </MudStack>
+        <MudText Typo="Typo.body2" Color="Color.Secondary">
+            Extrato contábil e histórico auditado de todas as entradas e saídas de mercadorias.
+        </MudText>
+    </MudStack>
+
+    <MudButton Variant="Variant.Filled"
+               Color="Color.Primary"
+               Size="Size.Small"
+               StartIcon="@Icons.Material.Filled.Add"
+               OnClick="NovaMovimentacaoAsync">
+        Nova Movimentação
+    </MudButton>
+</MudStack>
+
+<!-- Barra de Ações e Filtros Rápidos -->
+<MudPaper Outlined="true" Class="pa-3 mb-4" Style="border: 1px solid var(--mud-palette-divider); border-radius: 8px;">
+    <MudGrid Spacing="2">
+        <MudItem xs="12" sm="6" md="5" Class="d-flex align-center">
+            <MudTextField @bind-Value="_termoBusca"
+                          Placeholder="Buscar por produto, código de barras ou observação..."
+                          Adornment="Adornment.Start"
+                          AdornmentIcon="@Icons.Material.Filled.Search"
+                          IconSize="Size.Small"
+                          Variant="Variant.Outlined"
+                          Margin="Margin.Dense"
+                          Clearable="true"
+                          Immediate="true" />
+        </MudItem>
+
+        <MudItem xs="12" sm="4" md="4" Class="d-flex align-center">
+            <MudSelect T="TipoMovimentacao?"
+                       Label="Tipo"
+                       @bind-Value="_filtroTipo"
+                       Variant="Variant.Outlined"
+                       Margin="Margin.Dense"
+                       Dense="true">
+                <MudSelectItem Value="@((TipoMovimentacao?)null)">Todos os tipos</MudSelectItem>
+                <MudSelectItem Value="@((TipoMovimentacao?)TipoMovimentacao.Entrada)">Apenas Entradas (+)</MudSelectItem>
+                <MudSelectItem Value="@((TipoMovimentacao?)TipoMovimentacao.Saida)">Apenas Saídas (-)</MudSelectItem>
+            </MudSelect>
+        </MudItem>
+
+        <MudItem xs="12" sm="2" md="3" Class="d-flex justify-end align-center">
+            <MudIconButton Icon="@Icons.Material.Outlined.Refresh"
+                           Size="Size.Small"
+                           Color="Color.Default"
+                           OnClick="CarregarAsync" />
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+<!-- DataGrid Compacto -->
+<MudDataGrid T="MovimentacaoEstoque"
+             Items="MovimentacoesFiltradas"
+             Loading="_carregando"
+             Hover="true"
+             Dense="true"
+             Striped="true"
+             Elevation="0"
+             Style="border: 1px solid var(--mud-palette-divider); border-radius: 8px; overflow:hidden;"
+             SortMode="SortMode.Single"
+             Filterable="false">
+
+    <Columns>
+        <PropertyColumn Property="m => m.DataMovimentacao" Title="Data / Hora" Format="dd/MM/yyyy HH:mm" CellStyle="width:140px;" />
+        <PropertyColumn Property="m => m.Produto != null ? m.Produto.Nome : string.Empty" Title="Produto" />
+        <PropertyColumn Property="m => m.Produto != null ? m.Produto.CodigoBarras : string.Empty" Title="Cód. Barras" Sortable="false" CellStyle="width:130px;" />
+        
+        <TemplateColumn Title="Tipo" Sortable="false" CellStyle="width:110px;">
+            <CellTemplate>
+                @if (context.Item.TipoMovimentacao == TipoMovimentacao.Entrada)
+                {
+                    <MudChip T="string" Color="Color.Success" Size="Size.Small" Variant="Variant.Filled"
+                             Icon="@Icons.Material.Filled.ArrowUpward" Style="height:20px; font-size:.7rem;">
+                        Entrada
+                    </MudChip>
+                }
+                else
+                {
+                    <MudChip T="string" Color="Color.Error" Size="Size.Small" Variant="Variant.Filled"
+                             Icon="@Icons.Material.Filled.ArrowDownward" Style="height:20px; font-size:.7rem;">
+                        Saída
+                    </MudChip>
+                }
+            </CellTemplate>
+        </TemplateColumn>
+
+        <PropertyColumn Property="m => m.Quantidade" Title="Qtd" CellStyle="width:90px; text-align:right; font-weight:600;" HeaderStyle="text-align:right;" />
+        <PropertyColumn Property="m => m.QuantidadeAnterior" Title="Saldo Ant." CellStyle="width:95px; text-align:right; color:var(--mud-palette-text-secondary);" HeaderStyle="text-align:right;" />
+        <PropertyColumn Property="m => m.QuantidadeAtual" Title="Saldo Res." CellStyle="width:95px; text-align:right; font-weight:600;" HeaderStyle="text-align:right;" />
+        <PropertyColumn Property="m => m.Observacao" Title="Observação / Justificativa" Sortable="false" />
+    </Columns>
+
+    <NoRecordsContent>
+        <MudStack AlignItems="AlignItems.Center" Class="py-8" Spacing="2">
+            <MudIcon Icon="@Icons.Material.Filled.SwapHoriz"
+                     Size="Size.Large"
+                     Color="Color.Secondary"
+                     Style="font-size:3rem;" />
+            <MudText Typo="Typo.body1" Color="Color.Secondary">
+                Nenhuma movimentação registrada até o momento.
+            </MudText>
+            <MudButton Variant="Variant.Text"
+                       Color="Color.Primary"
+                       Size="Size.Small"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="NovaMovimentacaoAsync">
+                Registrar primeira movimentação
+            </MudButton>
+        </MudStack>
+    </NoRecordsContent>
+
+    <LoadingContent>
+        <MudStack AlignItems="AlignItems.Center" Class="py-6">
+            <MudProgressCircular Color="Color.Primary" Size="Size.Small" Indeterminate="true" />
+            <MudText Typo="Typo.body2" Color="Color.Secondary">Carregando movimentações...</MudText>
+        </MudStack>
+    </LoadingContent>
+
+    <PagerContent>
+        <MudDataGridPager T="MovimentacaoEstoque"
+                          RowsPerPageString="Por página:"
+                          InfoFormat="{first_item}-{last_item} de {all_items}" />
+    </PagerContent>
+</MudDataGrid>
+
+@code {
+    private List<MovimentacaoEstoque> _movimentacoes = [];
+    private bool _carregando;
+    private string? _termoBusca;
+    private TipoMovimentacao? _filtroTipo;
+
+    private readonly List<BreadcrumbItem> _breadcrumbs =
+    [
+        new("Início", href: "/"),
+        new("Operações", href: null, disabled: true),
+        new("Movimentações", href: null, disabled: true)
+    ];
+
+    private IEnumerable<MovimentacaoEstoque> MovimentacoesFiltradas =>
+        _movimentacoes.Where(m =>
+            (_filtroTipo == null || m.TipoMovimentacao == _filtroTipo.Value) &&
+            (string.IsNullOrWhiteSpace(_termoBusca) ||
+             (m.Produto != null && m.Produto.Nome.Contains(_termoBusca, StringComparison.OrdinalIgnoreCase)) ||
+             (m.Produto != null && m.Produto.CodigoBarras != null && m.Produto.CodigoBarras.Contains(_termoBusca, StringComparison.OrdinalIgnoreCase)) ||
+             (m.Observacao != null && m.Observacao.Contains(_termoBusca, StringComparison.OrdinalIgnoreCase))));
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CarregarAsync();
+    }
+
+    private async Task CarregarAsync()
+    {
+        _carregando = true;
+        try
+        {
+            IEnumerable<MovimentacaoEstoque> dados = await MovimentacaoService.ListarTodosAsync();
+            _movimentacoes = dados.ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add("Erro ao carregar movimentações: " + ex.Message, Severity.Error);
+        }
+        finally
+        {
+            _carregando = false;
+        }
+    }
+
+    private async Task NovaMovimentacaoAsync()
+    {
+        DialogOptions opcoes = new()
+        {
+            MaxWidth = MaxWidth.Small,
+            FullWidth = true,
+            CloseButton = true,
+            BackdropClick = false
+        };
+
+        IDialogReference dialogo = await DialogService.ShowAsync<MovimentacaoDialog>("Registrar Movimentação", opcoes);
+        DialogResult? resultado = await dialogo.Result;
+
+        if (resultado is not null && !resultado.Canceled)
+        {
+            await CarregarAsync();
+        }
+    }
+}
