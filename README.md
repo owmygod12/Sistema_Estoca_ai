@@ -29,18 +29,24 @@ Localização do projeto principal: `AplicacaoWebEstoqueEsw/MudEstoque/MudEstoqu
 <img width="1542" height="755" alt="image" src="https://github.com/user-attachments/assets/64c3871d-a5f4-44f1-beac-876bb2a8498f" />
 
 <br>
+
+
 <br>
 
 - **CRUD Completo**: Cadastro, consulta, edição e exclusão de **Categorias**, **Fornecedores** e **Produtos** com validação via `DataAnnotations`.
 <img width="1550" height="777" alt="image" src="https://github.com/user-attachments/assets/d5edff17-39a8-4d66-bcec-ea651309038a" />
 
 <br>
+
+
 <br>
 
 - **Controle de Estoque**: Acompanhamento de saldo atual, estoque mínimo/máximo e localização.
 <img width="1549" height="766" alt="image" src="https://github.com/user-attachments/assets/a2bab638-a59b-4ea7-9df2-a6e420493fb8" />
 
 <br>
+
+
 <br>
 
 - **Movimentações de Estoque**: Registro de **Entradas** e **Saídas** com atualização automática do saldo em estoque e validação para impedir saldo negativo.
