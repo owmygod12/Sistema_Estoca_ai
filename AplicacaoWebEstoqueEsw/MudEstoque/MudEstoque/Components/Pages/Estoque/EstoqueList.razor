@@ -5,141 +5,225 @@
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 
-<PageTitle>Posição de Estoque — MudEstoque</PageTitle>
+<PageTitle>Posição de Estoque — Estoca aí</PageTitle>
 
-<!-- Breadcrumbs de navegação contextual -->
-<MudBreadcrumbs Items="_breadcrumbs" Class="pa-0 mb-3" />
-
-<!-- Cabeçalho com contagem operacional e filtros -->
-<MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4" Spacing="2">
-    <MudStack Spacing="0" Style="flex:1;">
-        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-            <MudText Typo="Typo.h5">Posição e Níveis de Estoque</MudText>
-            <MudChip T="string" Color="Color.Primary" Size="Size.Small" Variant="Variant.Filled" Style="height:22px; font-size:.75rem;">
-                @_estoques.Count produtos
-            </MudChip>
-            @if (_estoques.Any(e => e.EstaBaixo))
-            {
-                <MudChip T="string" Color="Color.Warning" Size="Size.Small" Variant="Variant.Filled"
-                         Icon="@Icons.Material.Filled.Warning" Style="height:22px; font-size:.75rem;">
-                    @_estoques.Count(e => e.EstaBaixo) em reposição urgente
-                </MudChip>
-            }
-        </MudStack>
-        <MudText Typo="Typo.body2" Color="Color.Secondary">
-            Painel operacional de acompanhamento de níveis de estoque, parâmetros de reposição e alertas.
-        </MudText>
-    </MudStack>
-
-    <MudButton Variant="@(_filtrarApenasBaixo ? Variant.Filled : Variant.Outlined)"
-               Color="Color.Warning"
-               Size="Size.Small"
-               StartIcon="@Icons.Material.Filled.FilterList"
-               OnClick="AlternarFiltroEstoqueBaixo">
-        @(_filtrarApenasBaixo ? "Exibindo: Apenas Estoque Baixo" : "Filtrar Estoque Baixo")
-    </MudButton>
-</MudStack>
-
-<!-- DataGrid Compacto -->
-<MudDataGrid T="Estoque"
-             Items="EstoquesFiltrados"
-             Loading="_carregando"
-             Hover="true"
-             Dense="true"
-             Striped="true"
-             Elevation="0"
-             Style="border: 1px solid var(--mud-palette-divider); border-radius: 8px; overflow:hidden;"
-             SortMode="SortMode.Single"
-             Filterable="false">
-
-    <Columns>
-        <PropertyColumn Property="e => e.Produto != null ? e.Produto.Nome : string.Empty" Title="Produto" />
-        <PropertyColumn Property="e => e.Produto != null ? e.Produto.CodigoBarras : string.Empty" Title="Cód. Barras" Sortable="false" CellStyle="width:130px;" />
-        <PropertyColumn Property="e => e.Localizacao" Title="Localização" Sortable="false" CellStyle="width:140px;" />
-        <PropertyColumn Property="e => e.EstoqueMinimo" Title="Mínimo" CellStyle="width:85px; text-align:right;" HeaderStyle="text-align:right;" />
-        <PropertyColumn Property="e => e.EstoqueMaximo" Title="Máximo" CellStyle="width:85px; text-align:right;" HeaderStyle="text-align:right;" />
-        <PropertyColumn Property="e => e.QuantidadeAtual" Title="Saldo Atual" CellStyle="width:110px; text-align:right; font-weight:700;" HeaderStyle="text-align:right;" />
-
-        <TemplateColumn Title="Status" Sortable="false" CellStyle="width:115px;">
-            <CellTemplate>
-                @if (context.Item.QuantidadeAtual == 0)
-                {
-                    <MudChip T="string" Color="Color.Error" Size="Size.Small" Variant="Variant.Filled" Style="height:20px; font-size:.7rem;">
-                        Crítico (0)
-                    </MudChip>
-                }
-                else if (context.Item.EstaBaixo)
-                {
-                    <MudChip T="string" Color="Color.Warning" Size="Size.Small" Variant="Variant.Filled" Style="height:20px; font-size:.7rem;">
-                        Atenção
-                    </MudChip>
-                }
-                else
-                {
-                    <MudChip T="string" Color="Color.Success" Size="Size.Small" Variant="Variant.Filled" Style="height:20px; font-size:.7rem;">
-                        Normal
-                    </MudChip>
-                }
-            </CellTemplate>
-        </TemplateColumn>
-
-        <PropertyColumn Property="e => e.UltimaAtualizacao" Title="Última Atualização" Format="dd/MM/yyyy HH:mm" CellStyle="width:140px;" />
-
-        <TemplateColumn Title="" Sortable="false" CellStyle="width:90px; text-align:right;">
-            <CellTemplate>
-                <MudTooltip Text="Configurar Parâmetros / Inventário">
-                    <MudIconButton Icon="@Icons.Material.Outlined.Tune"
-                                   Size="Size.Small"
-                                   Color="Color.Primary"
-                                   OnClick="() => ConfigurarParametrosAsync(context.Item)" />
-                </MudTooltip>
-                <MudTooltip Text="Lançar Movimentação">
-                    <MudIconButton Icon="@Icons.Material.Outlined.SwapHoriz"
-                                   Size="Size.Small"
-                                   Color="Color.Secondary"
-                                   OnClick="() => LancarMovimentacaoAsync(context.Item)" />
-                </MudTooltip>
-            </CellTemplate>
-        </TemplateColumn>
-    </Columns>
-
-    <NoRecordsContent>
-        <MudStack AlignItems="AlignItems.Center" Class="py-8" Spacing="2">
-            <MudIcon Icon="@Icons.Material.Filled.Inventory2"
-                     Size="Size.Large"
-                     Color="Color.Secondary"
-                     Style="font-size:3rem;" />
-            <MudText Typo="Typo.body1" Color="Color.Secondary">
-                Nenhum produto cadastrado com estoque no momento.
+<div class="estoca-page-header">
+    <div class="estoca-page-header-left">
+        <div class="estoca-header-icon">
+            <MudIcon Icon="@Icons.Material.Rounded.Inventory2" Size="Size.Medium" />
+        </div>
+        <div>
+            <div class="estoca-breadcrumb">
+                <a href="/">INÍCIO</a>
+                <span>/</span>
+                <span>OPERAÇÕES</span>
+                <span>/</span>
+                <span class="estoca-breadcrumb-current">POSIÇÃO DE ESTOQUE</span>
+            </div>
+            <MudText Typo="Typo.h5" Class="estoca-page-title">Posição e Níveis de Estoque</MudText>
+            <MudText Typo="Typo.body2" Class="estoca-page-subtitle">
+                Painel operacional de acompanhamento de níveis de estoque, parâmetros de reposição e alertas.
             </MudText>
-        </MudStack>
-    </NoRecordsContent>
+        </div>
+    </div>
 
-    <LoadingContent>
-        <MudStack AlignItems="AlignItems.Center" Class="py-6">
-            <MudProgressCircular Color="Color.Primary" Size="Size.Small" Indeterminate="true" />
-            <MudText Typo="Typo.body2" Color="Color.Secondary">Carregando níveis de estoque...</MudText>
-        </MudStack>
-    </LoadingContent>
+    <div class="estoca-page-actions">
+        <MudButton Variant="@(_filtrarApenasBaixo ? Variant.Filled : Variant.Outlined)"
+                   Color="@(_filtrarApenasBaixo ? Color.Warning : Color.Default)"
+                   Size="Size.Small"
+                   Class="@(_filtrarApenasBaixo ? "estoca-btn-primary" : "estoca-btn-secondary")"
+                   StartIcon="@Icons.Material.Rounded.FilterList"
+                   OnClick="AlternarFiltroEstoqueBaixo">
+            @(_filtrarApenasBaixo ? "Exibindo: Apenas Estoque Baixo" : "Filtrar Estoque Baixo")
+        </MudButton>
+    </div>
+</div>
 
-    <PagerContent>
-        <MudDataGridPager T="Estoque"
-                          RowsPerPageString="Por página:"
-                          InfoFormat="{first_item}-{last_item} de {all_items}" />
-    </PagerContent>
-</MudDataGrid>
+<!-- Cards de Resumo (mesma linguagem da referência Inventory Management) -->
+<div class="estoca-kpi-grid">
+    <div class="estoca-kpi-card is-clickable @(!_filtrarApenasBaixo ? "is-active" : "")"
+         @onclick="() => { if (_filtrarApenasBaixo) AlternarFiltroEstoqueBaixo(); }">
+        <div class="estoca-kpi-icon tone-primary">
+            <MudIcon Icon="@Icons.Material.Rounded.Inventory2" Size="Size.Small" />
+        </div>
+        <div>
+            <div class="estoca-kpi-label">Total de Produtos</div>
+            <div class="estoca-kpi-value">@_estoques.Count</div>
+        </div>
+    </div>
+
+    <div class="estoca-kpi-card">
+        <div class="estoca-kpi-icon tone-success">
+            <MudIcon Icon="@Icons.Material.Rounded.CheckCircleOutline" Size="Size.Small" />
+        </div>
+        <div>
+            <div class="estoca-kpi-label tone-success">Em Estoque</div>
+            <div class="estoca-kpi-value tone-success">@_estoques.Count(e => e.QuantidadeAtual > 0 && !e.EstaBaixo)</div>
+        </div>
+    </div>
+
+    <div class="estoca-kpi-card is-clickable @(_filtrarApenasBaixo ? "is-active" : "")"
+         @onclick="AlternarFiltroEstoqueBaixo">
+        <div class="estoca-kpi-icon tone-warning">
+            <MudIcon Icon="@Icons.Material.Rounded.WarningAmber" Size="Size.Small" />
+        </div>
+        <div>
+            <div class="estoca-kpi-label tone-warning">Estoque Baixo</div>
+            <div class="estoca-kpi-value tone-warning">@_estoques.Count(e => e.QuantidadeAtual > 0 && e.EstaBaixo)</div>
+        </div>
+    </div>
+
+    <div class="estoca-kpi-card">
+        <div class="estoca-kpi-icon tone-error">
+            <MudIcon Icon="@Icons.Material.Rounded.HighlightOff" Size="Size.Small" />
+        </div>
+        <div>
+            <div class="estoca-kpi-label tone-error">Sem Estoque</div>
+            <div class="estoca-kpi-value tone-error">@_estoques.Count(e => e.QuantidadeAtual == 0)</div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabela Unificada -->
+<div class="estoca-surface-card">
+    <MudDataGrid T="Estoque"
+                 Items="EstoquesFiltrados"
+                 Loading="_carregando"
+                 Hover="true"
+                 Dense="false"
+                 Elevation="0"
+                 Class="estoca-datagrid"
+                 SortMode="SortMode.Single"
+                 Filterable="false">
+
+        <Columns>
+            <PropertyColumn Property="e => e.Produto != null ? e.Produto.Nome : string.Empty" Title="Produto" CellStyle="font-weight: 600;" />
+
+            <TemplateColumn Title="Cód. Barras" Sortable="false" CellStyle="width:150px;">
+                <CellTemplate>
+                    @if (!string.IsNullOrWhiteSpace(context.Item.Produto?.CodigoBarras))
+                    {
+                        <span class="estoca-code-chip">@context.Item.Produto!.CodigoBarras</span>
+                    }
+                    else
+                    {
+                        <span style="color: var(--text-muted);">—</span>
+                    }
+                </CellTemplate>
+            </TemplateColumn>
+
+            <PropertyColumn Property="e => e.Localizacao" Title="Localização" Sortable="false" CellStyle="width:150px; color: var(--mud-palette-text-secondary);" />
+
+            <TemplateColumn Title="Saldo Atual" SortBy="e => e.QuantidadeAtual" CellStyle="width:130px; text-align:right;" HeaderStyle="text-align:right;">
+                <CellTemplate>
+                    @{
+                        string tone = context.Item.QuantidadeAtual == 0
+                            ? "tone-error"
+                            : (context.Item.EstaBaixo ? "tone-warning" : "tone-success");
+                        int refMax = context.Item.EstoqueMaximo > 0
+                            ? context.Item.EstoqueMaximo
+                            : Math.Max(context.Item.EstoqueMinimo * 2, Math.Max(context.Item.QuantidadeAtual, 1));
+                        int pct = context.Item.QuantidadeAtual <= 0
+                            ? 0
+                            : Math.Clamp((int)Math.Round(context.Item.QuantidadeAtual * 100.0 / refMax), 8, 100);
+                    }
+                    <div class="estoca-qty-cell">
+                        <span class="estoca-qty-value @tone">@context.Item.QuantidadeAtual un</span>
+                        <div class="estoca-qty-bar">
+                            <div class="estoca-qty-fill @tone" style="width: @(pct)%;"></div>
+                        </div>
+                    </div>
+                </CellTemplate>
+            </TemplateColumn>
+
+            <TemplateColumn Title="Mínimo" SortBy="e => e.EstoqueMinimo" CellStyle="width:95px; text-align:right;" HeaderStyle="text-align:right;">
+                <CellTemplate>
+                    <span class="estoca-num-primary">@context.Item.EstoqueMinimo un</span>
+                </CellTemplate>
+            </TemplateColumn>
+
+            <TemplateColumn Title="Máximo" SortBy="e => e.EstoqueMaximo" CellStyle="width:95px; text-align:right;" HeaderStyle="text-align:right;">
+                <CellTemplate>
+                    <span class="estoca-num-tabular" style="color: var(--mud-palette-text-secondary);">@context.Item.EstoqueMaximo un</span>
+                </CellTemplate>
+            </TemplateColumn>
+
+            <TemplateColumn Title="Status" Sortable="false" CellStyle="width:130px;">
+                <CellTemplate>
+                    @if (context.Item.QuantidadeAtual == 0)
+                    {
+                        <span class="estoca-badge badge-error">
+                            <span class="estoca-badge-dot"></span>Crítico (0)
+                        </span>
+                    }
+                    else if (context.Item.EstaBaixo)
+                    {
+                        <span class="estoca-badge badge-warning">
+                            <span class="estoca-badge-dot"></span>Atenção
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="estoca-badge badge-success">
+                            <span class="estoca-badge-dot"></span>Normal
+                        </span>
+                    }
+                </CellTemplate>
+            </TemplateColumn>
+
+            <PropertyColumn Property="e => e.UltimaAtualizacao" Title="Última Atualização" Format="dd/MM/yyyy HH:mm" CellStyle="width:150px; color: var(--mud-palette-text-secondary); font-variant-numeric: tabular-nums;" />
+
+            <TemplateColumn Title="Ações" Sortable="false" CellStyle="width:100px; text-align:right;" HeaderStyle="text-align:right;">
+                <CellTemplate>
+                    <MudTooltip Text="Configurar Parâmetros / Inventário">
+                        <MudIconButton Icon="@Icons.Material.Outlined.Tune"
+                                       Size="Size.Small"
+                                       Class="estoca-row-action action-edit"
+                                       OnClick="() => ConfigurarParametrosAsync(context.Item)" />
+                    </MudTooltip>
+                    <MudTooltip Text="Lançar Movimentação">
+                        <MudIconButton Icon="@Icons.Material.Outlined.SwapHoriz"
+                                       Size="Size.Small"
+                                       Class="estoca-row-action action-move"
+                                       OnClick="() => LancarMovimentacaoAsync(context.Item)" />
+                    </MudTooltip>
+                </CellTemplate>
+            </TemplateColumn>
+        </Columns>
+
+        <NoRecordsContent>
+            <div class="estoca-empty-state">
+                <div class="estoca-empty-icon">
+                    <MudIcon Icon="@Icons.Material.Rounded.Inventory2" Size="Size.Large" />
+                </div>
+                <MudText Typo="Typo.subtitle1" Style="font-weight:600;">
+                    Nenhum produto cadastrado com estoque no momento.
+                </MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                    Os níveis aparecerão automaticamente conforme os produtos forem cadastrados.
+                </MudText>
+            </div>
+        </NoRecordsContent>
+
+        <LoadingContent>
+            <MudStack AlignItems="AlignItems.Center" Class="py-8" Spacing="2">
+                <MudProgressCircular Color="Color.Primary" Size="Size.Small" Indeterminate="true" />
+                <MudText Typo="Typo.body2" Color="Color.Secondary">Carregando níveis de estoque...</MudText>
+            </MudStack>
+        </LoadingContent>
+
+        <PagerContent>
+            <MudDataGridPager T="Estoque"
+                              RowsPerPageString="Por página:"
+                              InfoFormat="{first_item}-{last_item} de {all_items}" />
+        </PagerContent>
+    </MudDataGrid>
+</div>
 
 @code {
     private List<Estoque> _estoques = [];
     private bool _carregando;
     private bool _filtrarApenasBaixo;
-
-    private readonly List<BreadcrumbItem> _breadcrumbs =
-    [
-        new("Início", href: "/"),
-        new("Operações", href: null, disabled: true),
-        new("Posição de Estoque", href: null, disabled: true)
-    ];
 
     private IEnumerable<Estoque> EstoquesFiltrados =>
         _filtrarApenasBaixo ? _estoques.Where(e => e.EstaBaixo) : _estoques;
@@ -220,4 +304,3 @@
         }
     }
 }
-

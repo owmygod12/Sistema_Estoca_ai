@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MudEstoque")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+03b5e09cc882a29d717d07736183361f984b6cba")]
 [assembly: System.Reflection.AssemblyProductAttribute("MudEstoque")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MudEstoque")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

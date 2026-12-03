@@ -1,17 +1,75 @@
-/* =====================================================
-   MudEstoque — Global CSS
-   Complementa os estilos do MudBlazor sem sobrescrevê-los
-   ===================================================== */
+/* ==========================================================================
+   Estoca aí (MudEstoque) — Global Design System
+   Estética Dark Inventory Management SaaS
+   ========================================================================== */
 
-/* --- Transição suave ao alternar temas apenas em containers estruturais --- */
-body, .mud-layout, .mud-appbar, .mud-drawer, .mud-paper, .mud-card, .mud-dialog {
-    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.15s ease;
+:root {
+    /* Fundos e superfícies */
+    --bg-main: #0B1220;
+    --bg-sidebar: #111C2E;
+    --bg-card: #172438;
+    --bg-elevated: #1D2D44;
+    --bg-input: #0F192B;
+    --border-subtle: #2B3A50;
+    --border-hover: #3B5070;
+
+    /* Tipografia */
+    --text-primary: #E8EEF7;
+    --text-secondary: #93A4BA;
+    --text-muted: #71839A;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Cores de destaque */
+    --accent-primary: #4F9CF9;
+    --accent-primary-hover: #3B82E8;
+    --accent-primary-soft: rgba(79, 156, 249, 0.14);
+    --accent-primary-border: rgba(79, 156, 249, 0.35);
+
+    --status-success: #22C55E;
+    --status-success-soft: rgba(34, 197, 94, 0.14);
+    --status-success-border: rgba(34, 197, 94, 0.32);
+
+    --status-warning: #F5B942;
+    --status-warning-soft: rgba(245, 185, 66, 0.14);
+    --status-warning-border: rgba(245, 185, 66, 0.32);
+
+    --status-error: #EF6464;
+    --status-error-soft: rgba(239, 100, 100, 0.14);
+    --status-error-border: rgba(239, 100, 100, 0.32);
+
+    --accent-purple: #A78BFA;
+    --accent-purple-soft: rgba(167, 139, 250, 0.14);
+    --accent-purple-border: rgba(167, 139, 250, 0.32);
+
+    /* Raios, sombras e transições */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 14px;
+    --radius-pill: 9999px;
+    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.22);
+    --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.42);
+    --transition-fast: 0.18s ease;
+    --transition-smooth: 0.25s ease;
 }
 
-/* --- Scrollbar personalizada (Chrome/Edge) --- */
+/* --- Base global --- */
+html, body {
+    font-family: var(--font-sans);
+    background-color: var(--mud-palette-background, var(--bg-main));
+    color: var(--mud-palette-text-primary, var(--text-primary));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body, .mud-layout, .mud-appbar, .mud-drawer, .mud-paper, .mud-card, .mud-dialog {
+    transition: background-color var(--transition-smooth), border-color var(--transition-smooth), color var(--transition-fast);
+}
+
+/* --- Scrollbar discreta --- */
 ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -19,12 +77,706 @@ body, .mud-layout, .mud-appbar, .mud-drawer, .mud-paper, .mud-card, .mud-dialog 
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: var(--mud-palette-lines-default);
-    border-radius: 3px;
+    background-color: var(--border-subtle);
+    border-radius: var(--radius-pill);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--mud-palette-action-default);
+    background-color: var(--border-hover);
+}
+
+/* --- AppBar & Sidebar --- */
+.estoca-appbar {
+    background-color: var(--mud-palette-appbar-background, var(--bg-main)) !important;
+    border-bottom: 1px solid var(--mud-palette-divider, var(--border-subtle)) !important;
+    backdrop-filter: blur(10px);
+}
+
+.estoca-drawer {
+    background-color: var(--mud-palette-drawer-background, var(--bg-sidebar)) !important;
+    border-right: 1px solid var(--mud-palette-divider, var(--border-subtle)) !important;
+}
+
+.estoca-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.estoca-brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(79, 156, 249, 0.35);
+    flex-shrink: 0;
+}
+
+.estoca-brand-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.025em;
+    color: var(--mud-palette-text-primary, var(--text-primary));
+    line-height: 1.1;
+}
+
+.estoca-brand-sub {
+    font-size: 0.68rem;
+    color: var(--mud-palette-text-secondary, var(--text-muted));
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.estoca-icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm) !important;
+    border: 1px solid var(--mud-palette-divider, var(--border-subtle)) !important;
+    background-color: var(--mud-palette-surface, var(--bg-card)) !important;
+    color: var(--mud-palette-text-secondary, var(--text-secondary)) !important;
+    transition: all var(--transition-fast);
+}
+
+.estoca-icon-btn:hover {
+    border-color: var(--accent-primary) !important;
+    color: var(--accent-primary) !important;
+    background-color: var(--accent-primary-soft) !important;
+}
+
+.estoca-user-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px 4px 5px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--mud-palette-divider, var(--border-subtle));
+    background-color: var(--mud-palette-surface, var(--bg-card));
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.estoca-user-trigger:hover {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-primary-soft);
+}
+
+.estoca-user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.03em;
+}
+
+.estoca-user-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--mud-palette-text-primary, var(--text-primary));
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* --- NavMenu --- */
+.estoca-nav {
+    padding: 8px 10px 16px 10px;
+}
+
+.nav-section-label {
+    font-size: 0.65rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.09em !important;
+    text-transform: uppercase;
+    color: var(--text-muted) !important;
+    padding: 14px 12px 6px 12px;
+    display: block;
+}
+
+.estoca-nav .mud-nav-link {
+    border-radius: var(--radius-sm);
+    margin: 2px 0;
+    padding: 9px 12px !important;
+    color: var(--mud-palette-drawer-text, var(--text-secondary)) !important;
+    font-weight: 500;
+    font-size: 0.86rem;
+    transition: all var(--transition-fast);
+    border: 1px solid transparent;
+}
+
+.estoca-nav .mud-nav-link:hover {
+    background-color: rgba(79, 156, 249, 0.08) !important;
+    color: var(--mud-palette-text-primary, var(--text-primary)) !important;
+}
+
+.estoca-nav .mud-nav-link.active {
+    background-color: var(--accent-primary-soft) !important;
+    color: var(--accent-primary) !important;
+    border-color: var(--accent-primary-border);
+    font-weight: 600;
+}
+
+.estoca-nav .mud-nav-link.active .mud-nav-link-icon {
+    color: var(--accent-primary) !important;
+}
+
+.estoca-nav-divider {
+    margin: 10px 12px !important;
+    border-color: var(--mud-palette-divider, var(--border-subtle)) !important;
+    opacity: 0.65;
+}
+
+/* --- Main Content Container --- */
+.estoca-main-content {
+    min-height: 100vh;
+    padding-top: 72px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    padding-bottom: 32px !important;
+}
+
+.estoca-page-container {
+    max-width: 1440px;
+    margin: 0 auto;
+}
+
+/* --- Page Header (estilo referência Inventory Management) --- */
+.estoca-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.estoca-page-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.estoca-header-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+    background-color: var(--accent-primary-soft);
+    border: 1px solid var(--accent-primary-border);
+    color: var(--accent-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.estoca-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.estoca-breadcrumb a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.estoca-breadcrumb a:hover {
+    color: var(--accent-primary);
+}
+
+.estoca-breadcrumb-current {
+    color: var(--accent-primary);
+}
+
+.estoca-page-title {
+    font-size: 1.55rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.025em;
+    line-height: 1.2 !important;
+    color: var(--mud-palette-text-primary, var(--text-primary));
+}
+
+.estoca-page-subtitle {
+    font-size: 0.86rem !important;
+    color: var(--mud-palette-text-secondary, var(--text-secondary)) !important;
+    margin-top: 2px;
+}
+
+.estoca-page-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* --- Botões padronizados --- */
+.estoca-btn-primary {
+    border-radius: var(--radius-sm) !important;
+    text-transform: none !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    padding: 7px 16px !important;
+    box-shadow: 0 4px 12px rgba(79, 156, 249, 0.25) !important;
+}
+
+.estoca-btn-secondary {
+    border-radius: var(--radius-sm) !important;
+    text-transform: none !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    padding: 6px 14px !important;
+    border-color: var(--mud-palette-divider, var(--border-subtle)) !important;
+}
+
+/* --- Cards de KPI / Resumo (iguais à referência) --- */
+.estoca-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.estoca-kpi-grid.cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.estoca-kpi-card {
+    background-color: var(--mud-palette-surface, var(--bg-card));
+    border: 1px solid var(--mud-palette-divider, var(--border-subtle));
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.estoca-kpi-card.is-clickable {
+    cursor: pointer;
+}
+
+.estoca-kpi-card.is-clickable:hover {
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+}
+
+.estoca-kpi-card.is-active {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 1px var(--accent-primary), var(--shadow-card);
+}
+
+.estoca-kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.estoca-kpi-icon.tone-primary {
+    background-color: var(--accent-primary-soft);
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary-border);
+}
+
+.estoca-kpi-icon.tone-success {
+    background-color: var(--status-success-soft);
+    color: var(--status-success);
+    border: 1px solid var(--status-success-border);
+}
+
+.estoca-kpi-icon.tone-warning {
+    background-color: var(--status-warning-soft);
+    color: var(--status-warning);
+    border: 1px solid var(--status-warning-border);
+}
+
+.estoca-kpi-icon.tone-error {
+    background-color: var(--status-error-soft);
+    color: var(--status-error);
+    border: 1px solid var(--status-error-border);
+}
+
+.estoca-kpi-icon.tone-purple {
+    background-color: var(--accent-purple-soft);
+    color: var(--accent-purple);
+    border: 1px solid var(--accent-purple-border);
+}
+
+.estoca-kpi-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+    color: var(--mud-palette-text-secondary, var(--text-secondary));
+}
+
+.estoca-kpi-label.tone-success { color: var(--status-success); }
+.estoca-kpi-label.tone-warning { color: var(--status-warning); }
+.estoca-kpi-label.tone-error   { color: var(--status-error); }
+
+.estoca-kpi-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    color: var(--mud-palette-text-primary, var(--text-primary));
+}
+
+.estoca-kpi-value.tone-success { color: var(--status-success); }
+.estoca-kpi-value.tone-warning { color: var(--status-warning); }
+.estoca-kpi-value.tone-error   { color: var(--status-error); }
+
+/* --- Cards de Acesso no Painel (Home) --- */
+.estoca-home-card {
+    background-color: var(--mud-palette-surface, var(--bg-card)) !important;
+    border: 1px solid var(--mud-palette-divider, var(--border-subtle)) !important;
+    border-radius: var(--radius-lg) !important;
+    box-shadow: var(--shadow-card) !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.estoca-home-card:hover {
+    border-color: var(--accent-primary) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32) !important;
+}
+
+.estoca-home-card-footer {
+    border-top: 1px solid var(--mud-palette-divider, var(--border-subtle));
+    padding: 10px 18px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* --- Surface Card para Tabelas e Filtros --- */
+.estoca-surface-card {
+    background-color: var(--mud-palette-surface, var(--bg-card));
+    border: 1px solid var(--mud-palette-divider, var(--border-subtle));
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+}
+
+.estoca-toolbar {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--mud-palette-divider, var(--border-subtle));
+    background-color: rgba(11, 18, 32, 0.28);
+}
+
+/* --- DataGrid / Tabelas (estilo referência) --- */
+.estoca-datagrid {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.estoca-datagrid .mud-table-container {
+    overflow-x: auto;
+}
+
+.estoca-datagrid .mud-table-head .mud-table-row {
+    background-color: rgba(11, 18, 32, 0.35);
+}
+
+.estoca-datagrid .mud-table-head .mud-table-cell {
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--text-muted) !important;
+    padding: 13px 16px !important;
+    border-bottom: 1px solid var(--mud-palette-divider, var(--border-subtle)) !important;
+    white-space: nowrap;
+}
+
+.estoca-datagrid .mud-table-body .mud-table-row {
+    background-color: transparent !important;
+    transition: background-color var(--transition-fast);
+}
+
+.estoca-datagrid .mud-table-body .mud-table-row:hover {
+    background-color: rgba(79, 156, 249, 0.06) !important;
+}
+
+.estoca-datagrid .mud-table-body .mud-table-cell {
+    padding: 13px 16px !important;
+    font-size: 0.87rem;
+    color: var(--mud-palette-text-primary, var(--text-primary));
+    border-bottom: 1px solid var(--mud-palette-divider, var(--border-subtle)) !important;
+    vertical-align: middle;
+}
+
+.estoca-datagrid .mud-table-pagination {
+    border-top: 1px solid var(--mud-palette-divider, var(--border-subtle));
+    color: var(--mud-palette-text-secondary, var(--text-secondary));
+    padding: 4px 12px;
+}
+
+/* --- Badges & Status Pills --- */
+.estoca-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+}
+
+.estoca-badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.estoca-badge.badge-success {
+    background-color: var(--status-success-soft);
+    color: var(--status-success);
+    border: 1px solid var(--status-success-border);
+}
+
+.estoca-badge.badge-warning {
+    background-color: var(--status-warning-soft);
+    color: var(--status-warning);
+    border: 1px solid var(--status-warning-border);
+}
+
+.estoca-badge.badge-error {
+    background-color: var(--status-error-soft);
+    color: var(--status-error);
+    border: 1px solid var(--status-error-border);
+}
+
+.estoca-badge.badge-primary {
+    background-color: var(--accent-primary-soft);
+    color: var(--accent-primary);
+    border: 1px solid var(--accent-primary-border);
+}
+
+.estoca-badge.badge-neutral {
+    background-color: rgba(147, 164, 186, 0.12);
+    color: var(--text-secondary);
+    border: 1px solid rgba(147, 164, 186, 0.25);
+}
+
+/* --- Código / SKU / CNPJ Chip (estilo referência 03JX3UAL) --- */
+.estoca-code-chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background-color: var(--mud-palette-background-gray, var(--bg-elevated));
+    border: 1px solid var(--mud-palette-divider, var(--border-subtle));
+    color: var(--mud-palette-text-secondary, var(--text-secondary));
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+}
+
+/* --- Célula de Quantidade com barra de nível (Posição de Estoque) --- */
+.estoca-qty-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    min-width: 92px;
+}
+
+.estoca-qty-value {
+    font-weight: 700;
+    font-size: 0.88rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.estoca-qty-value.tone-success { color: var(--status-success); }
+.estoca-qty-value.tone-warning { color: var(--status-warning); }
+.estoca-qty-value.tone-error   { color: var(--status-error); }
+
+.estoca-qty-bar {
+    width: 72px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(147, 164, 186, 0.18);
+    overflow: hidden;
+}
+
+.estoca-qty-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    transition: width 0.3s ease;
+}
+
+.estoca-qty-fill.tone-success { background-color: var(--status-success); }
+.estoca-qty-fill.tone-warning { background-color: var(--status-warning); }
+.estoca-qty-fill.tone-error   { background-color: var(--status-error); }
+
+.estoca-num-primary {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-primary);
+}
+
+.estoca-num-tabular {
+    font-variant-numeric: tabular-nums;
+}
+
+/* --- Botões de ação nas linhas da tabela --- */
+.estoca-row-action {
+    border-radius: 7px !important;
+    color: var(--mud-palette-text-secondary, var(--text-secondary)) !important;
+    transition: all var(--transition-fast);
+}
+
+.estoca-row-action.action-edit:hover {
+    color: var(--accent-primary) !important;
+    background-color: var(--accent-primary-soft) !important;
+}
+
+.estoca-row-action.action-delete:hover {
+    color: var(--status-error) !important;
+    background-color: var(--status-error-soft) !important;
+}
+
+.estoca-row-action.action-move:hover {
+    color: var(--status-success) !important;
+    background-color: var(--status-success-soft) !important;
+}
+
+/* --- Inputs & Selects (MudBlazor Outlined) --- */
+.mud-input-outlined-border {
+    border-radius: var(--radius-sm) !important;
+    border-color: var(--mud-palette-lines-inputs, var(--border-subtle)) !important;
+}
+
+.mud-input-control:hover .mud-input-outlined-border {
+    border-color: var(--border-hover) !important;
+}
+
+.mud-input-control.mud-input-focused .mud-input-outlined-border {
+    border-color: var(--accent-primary) !important;
+}
+
+/* --- Diálogos e Modais --- */
+.mud-dialog {
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--mud-palette-divider, var(--border-subtle)) !important;
+    box-shadow: var(--shadow-elevated) !important;
+    overflow: hidden;
+}
+
+.mud-dialog .mud-dialog-title {
+    padding: 18px 22px 14px 22px !important;
+    border-bottom: 1px solid var(--mud-palette-divider, var(--border-subtle));
+}
+
+.mud-dialog .mud-dialog-content {
+    padding: 20px 22px !important;
+}
+
+.mud-dialog .mud-dialog-actions {
+    padding: 14px 22px !important;
+    border-top: 1px solid var(--mud-palette-divider, var(--border-subtle));
+    gap: 8px;
+}
+
+.estoca-info-banner {
+    background-color: var(--mud-palette-background-gray, var(--bg-elevated));
+    border: 1px solid var(--mud-palette-divider, var(--border-subtle));
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+}
+
+/* --- Telas de Autenticação (Login / Cadastro / Acesso Negado) --- */
+.estoca-auth-wrapper {
+    min-height: calc(100vh - 110px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.estoca-auth-card {
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--mud-palette-surface, var(--bg-card)) !important;
+    border: 1px solid var(--mud-palette-divider, var(--border-subtle)) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--shadow-elevated) !important;
+    padding: 28px 26px !important;
+}
+
+.estoca-auth-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(79, 156, 249, 0.35);
+    margin: 0 auto 14px auto;
+}
+
+.estoca-demo-box {
+    background-color: var(--mud-palette-background-gray, var(--bg-elevated));
+    border: 1px solid var(--mud-palette-divider, var(--border-subtle));
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+}
+
+/* --- Estado Vazio --- */
+.estoca-empty-state {
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.estoca-empty-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background-color: var(--accent-primary-soft);
+    color: var(--accent-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
 }
 
 /* --- Blazor Error UI --- */
@@ -36,8 +788,8 @@ body, .mud-layout, .mud-appbar, .mud-drawer, .mud-paper, .mud-card, .mud-dialog 
     right: 0;
     z-index: 9999;
     padding: 10px 16px;
-    background: var(--mud-palette-error);
-    color: var(--mud-palette-error-contrasttext, #fff);
+    background: var(--status-error);
+    color: #FFFFFF;
     font-size: 0.85rem;
     gap: 12px;
     align-items: center;
@@ -58,36 +810,48 @@ body, .mud-layout, .mud-appbar, .mud-drawer, .mud-paper, .mud-card, .mud-dialog 
 #blazor-error-ui .dismiss {
     cursor: pointer;
     margin-left: 16px;
-    opacity: 0.8;
+    opacity: 0.85;
 }
 
-/* --- DataGrid: densidade compacta nos headers --- */
-.mud-table-head .mud-table-cell {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--mud-palette-text-secondary);
+/* --- Responsividade --- */
+@media (max-width: 1100px) {
+    .estoca-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
-/* --- Chips compactos nas listas --- */
-.mud-chip.mud-chip-size-small {
-    font-size: 0.7rem;
-    height: 22px;
+@media (max-width: 768px) {
+    .estoca-main-content {
+        padding-top: 68px !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        padding-bottom: 24px !important;
+    }
+
+    .estoca-page-header {
+        margin-bottom: 18px;
+    }
+
+    .estoca-page-title {
+        font-size: 1.3rem !important;
+    }
+
+    .estoca-user-name {
+        display: none;
+    }
+
+    .estoca-user-trigger {
+        padding: 4px;
+    }
 }
 
-/* --- NavMenu: seção de grupo --- */
-.nav-section-label {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 12px 16px 4px 16px;
-    display: block;
-}
+@media (max-width: 540px) {
+    .estoca-kpi-grid,
+    .estoca-kpi-grid.cols-3 {
+        grid-template-columns: 1fr;
+    }
 
-/* --- Diálogos e Modais: bordas arredondadas modernas --- */
-.mud-dialog {
-    border-radius: 8px !important;
-    border: 1px solid var(--mud-palette-divider);
+    .estoca-auth-card {
+        padding: 22px 18px !important;
+    }
 }

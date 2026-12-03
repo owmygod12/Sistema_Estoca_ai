@@ -24,6 +24,14 @@ namespace MudEstoque.Services.Implementations
             {
                 throw new InvalidOperationException($"Já existe um produto com o código de barras {produto.CodigoBarras}");
             }
+            // Relação 1:1 Produto -> Estoque: todo produto nasce com seu registro de estoque
+            // (saldo zero), necessário para registrar entradas e saídas posteriormente.
+            produto.Estoque ??= new Estoque
+            {
+                QuantidadeAtual = 0,
+                UltimaAtualizacao = DateTime.Now
+            };
+
             contexto.Produtos.Add(produto);
             await contexto.SaveChangesAsync();
             return produto.Id;

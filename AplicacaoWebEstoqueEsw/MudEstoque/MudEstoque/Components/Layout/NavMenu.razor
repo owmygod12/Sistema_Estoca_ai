@@ -1,69 +1,73 @@
-<MudNavMenu Dense="true">
+<MudNavMenu Dense="true" Class="estoca-nav">
+
+    <MudText Typo="Typo.caption" Class="nav-section-label">
+        Visão Geral
+    </MudText>
 
     <MudNavLink Href="/" Match="NavLinkMatch.All"
-                Icon="@Icons.Material.Filled.Dashboard">
+                Icon="@Icons.Material.Rounded.Dashboard">
         Painel
     </MudNavLink>
 
-    <MudDivider Class="my-2" />
+    <MudDivider Class="estoca-nav-divider" />
 
-    <MudText Typo="Typo.caption" Color="Color.Secondary" Class="nav-section-label">
+    <MudText Typo="Typo.caption" Class="nav-section-label">
         Cadastros
     </MudText>
 
     <MudNavLink Href="categorias" Match="NavLinkMatch.Prefix"
-                Icon="@Icons.Material.Filled.Category">
+                Icon="@Icons.Material.Rounded.Category">
         Categorias
     </MudNavLink>
 
     <MudNavLink Href="fornecedores" Match="NavLinkMatch.Prefix"
-                Icon="@Icons.Material.Filled.BusinessCenter">
+                Icon="@Icons.Material.Rounded.BusinessCenter">
         Fornecedores
     </MudNavLink>
 
     <MudNavLink Href="produtos" Match="NavLinkMatch.Prefix"
-                Icon="@Icons.Material.Filled.Inventory">
+                Icon="@Icons.Material.Rounded.Inventory">
         Produtos
     </MudNavLink>
 
-    <MudDivider Class="my-2" />
+    <MudDivider Class="estoca-nav-divider" />
 
-    <MudText Typo="Typo.caption" Color="Color.Secondary" Class="nav-section-label">
+    <MudText Typo="Typo.caption" Class="nav-section-label">
         Operações
     </MudText>
 
     <MudNavLink Href="estoque" Match="NavLinkMatch.Prefix"
-                Icon="@Icons.Material.Filled.Inventory2">
+                Icon="@Icons.Material.Rounded.Inventory2">
         Posição de Estoque
     </MudNavLink>
 
     <MudNavLink Href="movimentacoes" Match="NavLinkMatch.Prefix"
-                Icon="@Icons.Material.Filled.SwapHoriz">
+                Icon="@Icons.Material.Rounded.SwapHoriz">
         Movimentações
     </MudNavLink>
 
-    <MudDivider Class="my-2" />
+    <MudDivider Class="estoca-nav-divider" />
 
-    <MudText Typo="Typo.caption" Color="Color.Secondary" Class="nav-section-label">
+    <MudText Typo="Typo.caption" Class="nav-section-label">
         Conta
     </MudText>
 
     <AuthorizeView>
         <Authorized>
             <MudNavLink Href="/account/logout"
-                        Icon="@Icons.Material.Filled.Logout"
+                        Icon="@Icons.Material.Rounded.Logout"
                         IconColor="Color.Error">
                 Sair
             </MudNavLink>
         </Authorized>
         <NotAuthorized>
             <MudNavLink Href="/login" Match="NavLinkMatch.Prefix"
-                        Icon="@Icons.Material.Filled.Login"
+                        Icon="@Icons.Material.Rounded.Login"
                         IconColor="Color.Primary">
                 Entrar
             </MudNavLink>
             <MudNavLink Href="/register" Match="NavLinkMatch.Prefix"
-                        Icon="@Icons.Material.Filled.PersonAdd">
+                        Icon="@Icons.Material.Rounded.PersonAdd">
                 Cadastrar-se
             </MudNavLink>
         </NotAuthorized>

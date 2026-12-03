@@ -1,4 +1,0 @@
-C:\Users\henrique.souza\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.8\_framework\blazor.web.js
-C:\Users\henrique.souza\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.8\_framework\blazor.server.js
-C:\Users\henrique.souza\source\repos\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\wwwroot\favicon.ico
-C:\Users\henrique.souza\source\repos\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\Components\Layout\ReconnectModal.razor.js

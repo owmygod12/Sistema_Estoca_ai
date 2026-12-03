@@ -216,7 +216,6 @@ c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebE
 c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\compressed\o7k4cxtn0u-{0}-o1mqqam5wo-o1mqqam5wo.gz
 c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\compressed\cbisqcym9j-{0}-tchfgznwy8-tchfgznwy8.gz
 c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\compressed\zmezupxhli-{0}-b91pvbvcsr-b91pvbvcsr.gz
-c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\compressed\34plevds9l-{0}-arv0b1tjov-arv0b1tjov.gz
 c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\compressed\o4dwreqjt5-{0}-2jeq8efc6q-2jeq8efc6q.gz
 c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\compressed\rghjki4tvl-{0}-v1vy2to33n-v1vy2to33n.gz
 c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\compressed\oo7sb5znsp-{0}-9qcgs1yvfe-9qcgs1yvfe.gz
@@ -237,3 +236,5 @@ c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebE
 c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\MudEstoque.genruntimeconfig.cache
 c:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\ref\MudEstoque.dll
 C:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\MudEstoque.sourcelink.json
+C:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\obj\Debug\net10.0\compressed\34plevds9l-{0}-vf2ijkqt0t-vf2ijkqt0t.gz

@@ -4,8 +4,10 @@
 <MudDialog>
     <TitleContent>
         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-            <MudIcon Icon="@Icons.Material.Filled.Tune" Color="Color.Primary" Size="Size.Small" />
-            <MudText Typo="Typo.h6">Configurar Parâmetros de Estoque</MudText>
+            <div class="estoca-kpi-icon tone-primary" style="width:32px; height:32px; border-radius:8px;">
+                <MudIcon Icon="@Icons.Material.Rounded.Tune" Size="Size.Small" />
+            </div>
+            <MudText Typo="Typo.h6" Style="font-weight:700; font-size:1.05rem;">Configurar Parâmetros de Estoque</MudText>
         </MudStack>
     </TitleContent>
 
@@ -17,27 +19,29 @@
         else
         {
             <!-- Identificação do Produto -->
-            <MudPaper Elevation="0" Class="pa-3 mb-4" Style="background: var(--mud-palette-background-grey); border-radius: 6px;">
+            <div class="estoca-info-banner mb-4">
                 <MudText Typo="Typo.subtitle2" Style="font-weight:700;">@_produtoNome</MudText>
                 @if (!string.IsNullOrEmpty(_codigoBarras))
                 {
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Cód. Barras: @_codigoBarras</MudText>
+                    <div class="mt-1">
+                        <span class="estoca-code-chip">@_codigoBarras</span>
+                    </div>
                 }
-                <div class="d-flex align-center justify-space-between mt-2">
-                    <MudText Typo="Typo.body2">Saldo Atual em Estoque:</MudText>
-                    <MudChip T="string" Color="Color.Primary" Size="Size.Small" Variant="Variant.Filled" Style="height:22px; font-weight:700;">
+                <div class="d-flex align-center justify-space-between mt-3">
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">Saldo Atual em Estoque:</MudText>
+                    <span class="estoca-badge @(_saldoAtual > 0 ? "badge-primary" : "badge-error")">
                         @_saldoAtual un
-                    </MudChip>
+                    </span>
                 </div>
-            </MudPaper>
+            </div>
 
             <EditForm EditContext="_editContext" OnValidSubmit="SalvarAsync">
                 <DataAnnotationsValidator />
 
-                <MudTabs Elevation="0" Rounded="true" ApplyEffectsToContainer="true" TabPanelsClass="pa-2">
+                <MudTabs Elevation="0" Rounded="true" ApplyEffectsToContainer="true" TabPanelsClass="pt-3">
                     <!-- Aba 1: Parâmetros Operacionais -->
-                    <MudTabPanel Text="Parâmetros de Controle" Icon="@Icons.Material.Filled.Tune">
-                        <MudGrid Spacing="2" Class="pt-2">
+                    <MudTabPanel Text="Parâmetros de Controle" Icon="@Icons.Material.Rounded.Tune">
+                        <MudGrid Spacing="2" Class="pt-1">
                             <MudItem xs="12" sm="6">
                                 <MudNumericField Label="Estoque Mínimo (Alerta)"
                                                  @bind-Value="_viewModel.EstoqueMinimo"
@@ -72,8 +76,8 @@
                     </MudTabPanel>
 
                     <!-- Aba 2: Acerto / Inventário de Saldo Físico -->
-                    <MudTabPanel Text="Acerto de Inventário" Icon="@Icons.Material.Filled.Inventory">
-                        <MudAlert Severity="Severity.Warning" Dense="true" Class="mb-3">
+                    <MudTabPanel Text="Acerto de Inventário" Icon="@Icons.Material.Rounded.Inventory">
+                        <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true" Class="mb-3">
                             Ajuste de inventário altera o saldo diretamente e gera registro de auditoria contábil.
                         </MudAlert>
 
@@ -105,11 +109,16 @@
     </DialogContent>
 
     <DialogActions>
-        <MudButton OnClick="Cancelar" Disabled="_salvando" Size="Size.Small">
+        <MudButton OnClick="Cancelar"
+                   Disabled="_salvando"
+                   Variant="Variant.Outlined"
+                   Class="estoca-btn-secondary"
+                   Size="Size.Small">
             Cancelar
         </MudButton>
         <MudButton Color="Color.Primary"
                    Variant="Variant.Filled"
+                   Class="estoca-btn-primary"
                    Size="Size.Small"
                    Disabled="@(_salvando || _carregando || _editContext is null)"
                    OnClick="SalvarAsync">

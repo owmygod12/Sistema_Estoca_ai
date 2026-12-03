@@ -1,9 +1,24 @@
 @page "/not-found"
 @layout Layout.MainLayout
 
-<PageTitle>Not Found</PageTitle>
+<PageTitle>Página não encontrada — Estoca aí</PageTitle>
 
-<MudText Typo="Typo.h3" GutterBottom="true">404 - Page Not Found</MudText>
-<MudText Class="mb-8">Sorry, the content you are looking for does not exist.</MudText>
+<div class="estoca-auth-wrapper">
+    <MudCard Elevation="0" Class="estoca-auth-card text-center">
+        <div class="estoca-kpi-icon tone-warning mx-auto mb-4" style="width:54px; height:54px; border-radius:14px;">
+            <MudIcon Icon="@Icons.Material.Rounded.SearchOff" Size="Size.Large" />
+        </div>
+        <MudText Typo="Typo.h5" Style="font-weight: 700;" GutterBottom="true">404 — Página não encontrada</MudText>
+        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-6">
+            O conteúdo que você está procurando não existe ou foi movido.
+        </MudText>
 
-<MudButton Variant="Variant.Filled" Color="Color.Primary" Href="/">Go to Home</MudButton>
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   Class="estoca-btn-primary"
+                   Href="/"
+                   StartIcon="@Icons.Material.Rounded.Home">
+            Voltar ao Painel
+        </MudButton>
+    </MudCard>
+</div>

@@ -4,10 +4,11 @@
 <MudDialog>
     <TitleContent>
         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-            <MudIcon Icon="@(_viewModel.EmEdicao ? Icons.Material.Outlined.Edit : Icons.Material.Outlined.AddBusiness)"
-                     Color="Color.Primary"
-                     Size="Size.Small" />
-            <MudText Typo="Typo.h6">
+            <div class="estoca-kpi-icon tone-primary" style="width:32px; height:32px; border-radius:8px;">
+                <MudIcon Icon="@(_viewModel.EmEdicao ? Icons.Material.Outlined.Edit : Icons.Material.Outlined.AddBusiness)"
+                         Size="Size.Small" />
+            </div>
+            <MudText Typo="Typo.h6" Style="font-weight:700; font-size:1.05rem;">
                 @(_viewModel.EmEdicao ? "Editar Fornecedor" : "Novo Fornecedor")
             </MudText>
         </MudStack>
@@ -92,11 +93,14 @@
     <DialogActions>
         <MudButton OnClick="Cancelar"
                    Disabled="_salvando"
+                   Variant="Variant.Outlined"
+                   Class="estoca-btn-secondary"
                    Size="Size.Small">
             Cancelar
         </MudButton>
         <MudButton Color="Color.Primary"
                    Variant="Variant.Filled"
+                   Class="estoca-btn-primary"
                    Size="Size.Small"
                    Disabled="@(_salvando || _editContext is null)"
                    OnClick="SalvarAsync">

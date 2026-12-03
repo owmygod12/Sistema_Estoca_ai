@@ -7,91 +7,94 @@
 <MudSnackbarProvider />
 
 <MudLayout>
-    <MudAppBar Elevation="0" Dense="true"
-               Style="border-bottom: 1px solid var(--mud-palette-divider);">
-
-        <MudIconButton Icon="@Icons.Material.Filled.Menu"
-                       Color="Color.Inherit"
-                       Edge="Edge.Start"
-                       Size="Size.Small"
-                       OnClick="DrawerToggle" />
+    <MudAppBar Elevation="0" Dense="true" Class="estoca-appbar px-2">
+        <MudTooltip Text="@(_drawerOpen ? "Recolher menu" : "Expandir menu")" Placement="Placement.Bottom">
+            <MudIconButton Icon="@(_drawerOpen ? Icons.Material.Rounded.MenuOpen : Icons.Material.Rounded.Menu)"
+                           Size="Size.Small"
+                           Class="estoca-icon-btn mr-2"
+                           OnClick="DrawerToggle" />
+        </MudTooltip>
 
         @if (!_drawerOpen)
         {
-            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1" Class="ml-2">
-                <MudIcon Icon="@Icons.Material.Filled.Inventory2"
-                         Color="Color.Primary"
-                         Size="Size.Small" />
-                <MudText Typo="Typo.subtitle1" Color="Color.Inherit"
-                         Style="font-weight:600; letter-spacing:-0.3px;">
-                    MudEstoque
-                </MudText>
-            </MudStack>
+            <a href="/" class="estoca-brand ml-1">
+                <span class="estoca-brand-badge">
+                    <MudIcon Icon="@Icons.Material.Rounded.Inventory2" Size="Size.Small" />
+                </span>
+                <div>
+                    <div class="estoca-brand-name">Estoca aí</div>
+                </div>
+            </a>
         }
 
         <MudSpacer />
 
+        <MudTooltip Text="@(_isDarkMode ? "Mudar para tema claro" : "Mudar para tema escuro")"
+                    Placement="Placement.Bottom">
+            <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Rounded.LightMode : Icons.Material.Rounded.DarkMode)"
+                           Size="Size.Small"
+                           Class="estoca-icon-btn mr-3"
+                           OnClick="ToggleDarkModeAsync" />
+        </MudTooltip>
+
         <AuthorizeView Context="authContext">
             <Authorized>
-                <MudMenu AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight" Dense="true" Class="mr-2">
+                <MudMenu AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight" Dense="true">
                     <ActivatorContent Context="menuContext">
-                        <MudChip T="string" Color="Color.Primary" Variant="Variant.Text" Size="Size.Small" Icon="@Icons.Material.Filled.AccountCircle" Class="cursor-pointer">
-                            @(authContext.User.Identity?.Name ?? "Usuário")
-                        </MudChip>
+                        <div class="estoca-user-trigger" @onclick="menuContext.ToggleAsync">
+                            <span class="estoca-user-avatar">@ObterIniciais(authContext.User.Identity?.Name)</span>
+                            <span class="estoca-user-name">@(authContext.User.Identity?.Name ?? "Usuário")</span>
+                            <MudIcon Icon="@Icons.Material.Rounded.KeyboardArrowDown" Size="Size.Small" Color="Color.Secondary" />
+                        </div>
                     </ActivatorContent>
                     <ChildContent>
-                        <div class="px-4 py-2">
+                        <div class="px-4 py-3">
                             <MudText Typo="Typo.body2" Style="font-weight: 600;">@(authContext.User.Identity?.Name)</MudText>
                             <MudText Typo="Typo.caption" Color="Color.Secondary">Usuário Autenticado</MudText>
                         </div>
                         <MudDivider />
-                        <MudMenuItem Icon="@Icons.Material.Filled.Logout" IconColor="Color.Error" Href="/account/logout">
+                        <MudMenuItem Icon="@Icons.Material.Rounded.Logout" IconColor="Color.Error" Href="/account/logout">
                             Sair do Sistema
                         </MudMenuItem>
                     </ChildContent>
                 </MudMenu>
             </Authorized>
             <NotAuthorized>
-                <MudButton Variant="Variant.Text"
-                           Color="Color.Inherit"
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
                            Size="Size.Small"
-                           StartIcon="@Icons.Material.Filled.Login"
-                           Href="/login"
-                           Class="mr-2">
+                           Class="estoca-btn-primary"
+                           StartIcon="@Icons.Material.Rounded.Login"
+                           Href="/login">
                     Entrar
                 </MudButton>
             </NotAuthorized>
         </AuthorizeView>
-
-        <MudTooltip Text="@(_isDarkMode ? "Mudar para tema claro" : "Mudar para tema escuro")"
-                    Placement="Placement.Bottom">
-            <MudIconButton Icon="@(_isDarkMode ? Icons.Material.Filled.LightMode : Icons.Material.Filled.DarkMode)"
-                           Color="Color.Inherit"
-                           Size="Size.Small"
-                           OnClick="ToggleDarkModeAsync" />
-        </MudTooltip>
     </MudAppBar>
 
     <MudDrawer @bind-Open="_drawerOpen"
-               ClipMode="DrawerClipMode.Always"
+               Variant="DrawerVariant.Responsive"
+               ClipMode="DrawerClipMode.Never"
                Elevation="0"
-               Style="border-right: 1px solid var(--mud-palette-divider);">
-        <MudDrawerHeader Dense="true" Style="padding: 10px 16px;">
-            <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-                <MudIcon Icon="@Icons.Material.Filled.Inventory2"
-                         Color="Color.Primary"
-                         Size="Size.Medium" />
-                <MudText Typo="Typo.subtitle1"
-                         Style="font-weight:700; letter-spacing:-0.2px;">
-                    MudEstoque
-                </MudText>
-            </MudStack>
+               Class="estoca-drawer">
+        <MudDrawerHeader Style="padding: 14px 16px; min-height: 56px; border-bottom: 1px solid var(--mud-palette-divider);">
+            <a href="/" class="estoca-brand">
+                <span class="estoca-brand-badge">
+                    <MudIcon Icon="@Icons.Material.Rounded.Inventory2" Size="Size.Small" />
+                </span>
+                <div>
+                    <div class="estoca-brand-name">Estoca aí</div>
+                    <div class="estoca-brand-sub">Gestão de Estoque</div>
+                </div>
+            </a>
         </MudDrawerHeader>
         <NavMenu />
     </MudDrawer>
 
-    <MudMainContent Class="pt-16 pa-4">
-        @Body
+    <MudMainContent Class="estoca-main-content">
+        <div class="estoca-page-container">
+            @Body
+        </div>
     </MudMainContent>
 </MudLayout>
 
@@ -114,9 +117,16 @@
             PaletteDark  = _darkPalette,
             LayoutProperties = new LayoutProperties()
             {
-                DrawerWidthLeft = "240px",
-                AppbarHeight    = "48px",
-                DefaultBorderRadius = "6px"
+                DrawerWidthLeft     = "248px",
+                AppbarHeight        = "56px",
+                DefaultBorderRadius = "10px"
+            },
+            Typography = new Typography()
+            {
+                Default = new DefaultTypography()
+                {
+                    FontFamily = ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "sans-serif"]
+                }
             }
         };
     }
@@ -153,79 +163,95 @@
 
     private void DrawerToggle() => _drawerOpen = !_drawerOpen;
 
+    private static string ObterIniciais(string? nome)
+    {
+        if (string.IsNullOrWhiteSpace(nome)) return "US";
+        string limpo = nome.Split('@')[0].Trim();
+        var partes = limpo.Split([' ', '.', '_', '-'], StringSplitOptions.RemoveEmptyEntries);
+        if (partes.Length >= 2)
+            return $"{char.ToUpperInvariant(partes[0][0])}{char.ToUpperInvariant(partes[1][0])}";
+        return limpo.Length >= 2
+            ? limpo[..2].ToUpperInvariant()
+            : limpo.ToUpperInvariant();
+    }
+
     // ── TEMA CLARO ─────────────────────────────────────────────────────────────
     private readonly PaletteLight _lightPalette = new()
     {
-        Primary            = "#2563EB",
-        Secondary          = "#64748B",
-        Tertiary           = "#0EA5E9",
-        Info               = "#0284C7",
-        Success            = "#16A34A",
-        Warning            = "#D97706",
-        Error              = "#DC2626",
-        Background         = "#F8FAFC",
-        BackgroundGray     = "#F1F5F9",
-        Surface            = "#FFFFFF",
-        AppbarBackground   = "#FFFFFF",
-        AppbarText         = "#1E293B",
-        DrawerBackground   = "#FFFFFF",
-        DrawerText         = "#374151",
-        DrawerIcon         = "#6B7280",
-        Black              = "#1E293B",
-        TextPrimary        = "#1E293B",
-        TextSecondary      = "#64748B",
-        TextDisabled       = "#CBD5E1",
-        ActionDefault           = "#64748B",
-        ActionDisabled          = "#94A3B84D",
-        ActionDisabledBackground= "#F1F5F9",
-        Divider            = "#E2E8F0",
-        DividerLight       = "#F1F5F9",
-        TableLines         = "#E2E8F0",
-        LinesDefault       = "#E2E8F0",
-        LinesInputs        = "#CBD5E1",
-        GrayLight          = "#F1F5F9",
-        GrayLighter        = "#F8FAFC",
-        GrayDark           = "#64748B",
-        GrayDarker         = "#374151",
-        OverlayDark        = "#0F172A66",
-        OverlayLight       = "#FFFFFF80",
+        Primary                  = "#3B82E8",
+        PrimaryDarken            = "#2563EB",
+        PrimaryLighten           = "#4F9CF9",
+        Secondary                = "#64748B",
+        Tertiary                 = "#A78BFA",
+        Info                     = "#4F9CF9",
+        Success                  = "#22C55E",
+        Warning                  = "#D97706",
+        Error                    = "#EF6464",
+        Background               = "#F4F7FB",
+        BackgroundGray           = "#EAF0F7",
+        Surface                  = "#FFFFFF",
+        AppbarBackground         = "#FFFFFF",
+        AppbarText               = "#0F172A",
+        DrawerBackground         = "#FFFFFF",
+        DrawerText               = "#475569",
+        DrawerIcon               = "#64748B",
+        Black                    = "#0B1220",
+        TextPrimary              = "#0F172A",
+        TextSecondary            = "#64748B",
+        TextDisabled             = "#94A3B8",
+        ActionDefault            = "#64748B",
+        ActionDisabled           = "#94A3B84D",
+        ActionDisabledBackground = "#F1F5F9",
+        Divider                  = "#E2E8F0",
+        DividerLight             = "#F1F5F9",
+        TableLines               = "#E2E8F0",
+        LinesDefault             = "#E2E8F0",
+        LinesInputs              = "#CBD5E1",
+        GrayLight                = "#F1F5F9",
+        GrayLighter              = "#F8FAFC",
+        GrayDark                 = "#64748B",
+        GrayDarker               = "#334155",
+        OverlayDark              = "#0B122073",
+        OverlayLight             = "#FFFFFF80",
     };
 
-    // ── TEMA ESCURO ────────────────────────────────────────────────────────────
+    // ── TEMA ESCURO (PALETA OBRIGATÓRIA ESTOCA AÍ) ─────────────────────────────
     private readonly PaletteDark _darkPalette = new()
     {
-        Primary            = "#60A5FA",
-        Secondary          = "#94A3B8",
-        Tertiary           = "#38BDF8",
-        Info               = "#60A5FA",
-        Success            = "#4ADE80",
-        Warning            = "#FBBF24",
-        Error              = "#F87171",
-        Background         = "#0F172A",
-        BackgroundGray     = "#1E293B",
-        Surface            = "#1E293B",
-        AppbarBackground   = "#1E293B",
-        AppbarText         = "#E2E8F0",
-        DrawerBackground   = "#1E293B",
-        DrawerText         = "#CBD5E1",
-        DrawerIcon         = "#94A3B8",
-        Black              = "#0F172A",
-        TextPrimary        = "#E2E8F0",
-        TextSecondary      = "#94A3B8",
-        TextDisabled       = "#475569",
-        ActionDefault           = "#94A3B8",
-        ActionDisabled          = "#47556966",
-        ActionDisabledBackground= "#1E293B66",
-        Divider            = "#334155",
-        DividerLight       = "#1E293B",
-        TableLines         = "#334155",
-        LinesDefault       = "#334155",
-        LinesInputs        = "#475569",
-        GrayLight          = "#334155",
-        GrayLighter        = "#1E293B",
-        GrayDark           = "#94A3B8",
-        GrayDarker         = "#CBD5E1",
-        OverlayDark        = "#0F172A99",
-        OverlayLight       = "#1E293B80",
+        Primary                  = "#4F9CF9",
+        PrimaryDarken            = "#3B82E8",
+        PrimaryLighten           = "#7AB5FB",
+        Secondary                = "#93A4BA",
+        Tertiary                 = "#A78BFA",
+        Info                     = "#4F9CF9",
+        Success                  = "#22C55E",
+        Warning                  = "#F5B942",
+        Error                    = "#EF6464",
+        Background               = "#0B1220",
+        BackgroundGray           = "#1D2D44",
+        Surface                  = "#172438",
+        AppbarBackground         = "#0B1220",
+        AppbarText               = "#E8EEF7",
+        DrawerBackground         = "#111C2E",
+        DrawerText               = "#93A4BA",
+        DrawerIcon               = "#71839A",
+        Black                    = "#0B1220",
+        TextPrimary              = "#E8EEF7",
+        TextSecondary            = "#93A4BA",
+        TextDisabled             = "#71839A",
+        ActionDefault            = "#93A4BA",
+        ActionDisabled           = "#71839A66",
+        ActionDisabledBackground = "#1D2D4466",
+        Divider                  = "#2B3A50",
+        DividerLight             = "#1D2D44",
+        TableLines               = "#2B3A50",
+        LinesDefault             = "#2B3A50",
+        LinesInputs              = "#2B3A50",
+        GrayLight                = "#2B3A50",
+        GrayLighter              = "#1D2D44",
+        GrayDark                 = "#93A4BA",
+        GrayDarker               = "#E8EEF7",
+        OverlayDark              = "#0B1220B3",
+        OverlayLight             = "#17243880",
     };
 }

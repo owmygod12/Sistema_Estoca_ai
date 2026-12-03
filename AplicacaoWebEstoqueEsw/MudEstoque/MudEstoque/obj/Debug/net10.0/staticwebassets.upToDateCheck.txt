@@ -3,8 +3,8 @@ wwwroot\favicon.ico
 Components\Layout\ReconnectModal.razor.js
 C:\Users\USUARIO\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\build\..\_framework\blazor.web.js
 C:\Users\USUARIO\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\build\..\_framework\blazor.server.js
-C:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\wwwroot\app.css
 C:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\wwwroot\favicon.ico
+C:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\wwwroot\app.css
 C:\Users\USUARIO\Documents\Desenvolvimento web\Desenvolvimento-Web\AplicacaoWebEstoqueEsw\MudEstoque\MudEstoque\Components\Layout\ReconnectModal.razor.js
 C:\Users\USUARIO\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\_framework\blazor.web.js
 C:\Users\USUARIO\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\_framework\blazor.server.js

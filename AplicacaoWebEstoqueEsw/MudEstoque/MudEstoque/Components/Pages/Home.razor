@@ -1,38 +1,46 @@
 @page "/"
 
-<PageTitle>MudEstoque — Painel</PageTitle>
+<PageTitle>Estoca aí — Painel</PageTitle>
 
-<MudStack Spacing="1" Class="mb-5">
-    <MudText Typo="Typo.h5">Painel</MudText>
-    <MudText Typo="Typo.body2" Color="Color.Secondary">
-        Bem-vindo ao MudEstoque — controle de estoque simples e eficiente.
-    </MudText>
-</MudStack>
+<div class="estoca-page-header">
+    <div class="estoca-page-header-left">
+        <div class="estoca-header-icon">
+            <MudIcon Icon="@Icons.Material.Rounded.Dashboard" Size="Size.Medium" />
+        </div>
+        <div>
+            <div class="estoca-breadcrumb">
+                <span>INÍCIO</span>
+                <span>/</span>
+                <span class="estoca-breadcrumb-current">PAINEL</span>
+            </div>
+            <MudText Typo="Typo.h5" Class="estoca-page-title">Painel</MudText>
+            <MudText Typo="Typo.body2" Class="estoca-page-subtitle">
+                Bem-vindo ao Estoca aí — controle de estoque simples e eficiente.
+            </MudText>
+        </div>
+    </div>
+</div>
 
 <MudGrid Spacing="3">
 
     <MudItem xs="12" sm="6" md="3">
-        <MudCard Elevation="0" Style="border: 1px solid var(--mud-palette-divider);">
-            <MudCardContent Class="pa-4">
-                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                    <MudAvatar Color="Color.Primary" Variant="Variant.Filled" Size="Size.Large"
-                               Style="border-radius:10px;">
-                        <MudIcon Icon="@Icons.Material.Filled.Category" />
-                    </MudAvatar>
-                    <MudStack Spacing="0">
-                        <MudText Typo="Typo.subtitle1" Style="font-weight:600;">Categorias</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">
-                            Organize os tipos de produtos
-                        </MudText>
-                    </MudStack>
-                </MudStack>
+        <MudCard Elevation="0" Class="estoca-home-card">
+            <MudCardContent Class="pa-5">
+                <div class="estoca-kpi-icon tone-primary mb-4">
+                    <MudIcon Icon="@Icons.Material.Rounded.Category" />
+                </div>
+                <MudText Typo="Typo.subtitle1" Style="font-weight:700; margin-bottom:4px;">Categorias</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                    Organize os tipos de produtos
+                </MudText>
             </MudCardContent>
-            <MudCardActions Class="px-4 pb-3 pt-0">
+            <MudCardActions Class="estoca-home-card-footer">
                 <MudButton Href="/categorias"
                            Variant="Variant.Text"
                            Color="Color.Primary"
                            Size="Size.Small"
-                           EndIcon="@Icons.Material.Filled.ArrowForward">
+                           Style="text-transform:none; font-weight:600; padding-left:0;"
+                           EndIcon="@Icons.Material.Rounded.ArrowForward">
                     Acessar
                 </MudButton>
             </MudCardActions>
@@ -40,27 +48,23 @@
     </MudItem>
 
     <MudItem xs="12" sm="6" md="3">
-        <MudCard Elevation="0" Style="border: 1px solid var(--mud-palette-divider);">
-            <MudCardContent Class="pa-4">
-                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                    <MudAvatar Color="Color.Secondary" Variant="Variant.Filled" Size="Size.Large"
-                               Style="border-radius:10px;">
-                        <MudIcon Icon="@Icons.Material.Filled.BusinessCenter" />
-                    </MudAvatar>
-                    <MudStack Spacing="0">
-                        <MudText Typo="Typo.subtitle1" Style="font-weight:600;">Fornecedores</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">
-                            Gerencie seus fornecedores
-                        </MudText>
-                    </MudStack>
-                </MudStack>
+        <MudCard Elevation="0" Class="estoca-home-card">
+            <MudCardContent Class="pa-5">
+                <div class="estoca-kpi-icon tone-purple mb-4">
+                    <MudIcon Icon="@Icons.Material.Rounded.BusinessCenter" />
+                </div>
+                <MudText Typo="Typo.subtitle1" Style="font-weight:700; margin-bottom:4px;">Fornecedores</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                    Gerencie seus fornecedores
+                </MudText>
             </MudCardContent>
-            <MudCardActions Class="px-4 pb-3 pt-0">
+            <MudCardActions Class="estoca-home-card-footer">
                 <MudButton Href="/fornecedores"
                            Variant="Variant.Text"
                            Color="Color.Primary"
                            Size="Size.Small"
-                           EndIcon="@Icons.Material.Filled.ArrowForward">
+                           Style="text-transform:none; font-weight:600; padding-left:0;"
+                           EndIcon="@Icons.Material.Rounded.ArrowForward">
                     Acessar
                 </MudButton>
             </MudCardActions>
@@ -68,27 +72,23 @@
     </MudItem>
 
     <MudItem xs="12" sm="6" md="3">
-        <MudCard Elevation="0" Style="border: 1px solid var(--mud-palette-divider);">
-            <MudCardContent Class="pa-4">
-                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                    <MudAvatar Color="Color.Success" Variant="Variant.Filled" Size="Size.Large"
-                               Style="border-radius:10px;">
-                        <MudIcon Icon="@Icons.Material.Filled.Inventory" />
-                    </MudAvatar>
-                    <MudStack Spacing="0">
-                        <MudText Typo="Typo.subtitle1" Style="font-weight:600;">Produtos</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">
-                            Controle seu estoque
-                        </MudText>
-                    </MudStack>
-                </MudStack>
+        <MudCard Elevation="0" Class="estoca-home-card">
+            <MudCardContent Class="pa-5">
+                <div class="estoca-kpi-icon tone-success mb-4">
+                    <MudIcon Icon="@Icons.Material.Rounded.Inventory" />
+                </div>
+                <MudText Typo="Typo.subtitle1" Style="font-weight:700; margin-bottom:4px;">Produtos</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                    Controle seu estoque
+                </MudText>
             </MudCardContent>
-            <MudCardActions Class="px-4 pb-3 pt-0">
+            <MudCardActions Class="estoca-home-card-footer">
                 <MudButton Href="/produtos"
                            Variant="Variant.Text"
                            Color="Color.Primary"
                            Size="Size.Small"
-                           EndIcon="@Icons.Material.Filled.ArrowForward">
+                           Style="text-transform:none; font-weight:600; padding-left:0;"
+                           EndIcon="@Icons.Material.Rounded.ArrowForward">
                     Acessar
                 </MudButton>
             </MudCardActions>
@@ -96,27 +96,23 @@
     </MudItem>
 
     <MudItem xs="12" sm="6" md="3">
-        <MudCard Elevation="0" Style="border: 1px solid var(--mud-palette-divider);">
-            <MudCardContent Class="pa-4">
-                <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="3">
-                    <MudAvatar Color="Color.Warning" Variant="Variant.Filled" Size="Size.Large"
-                               Style="border-radius:10px;">
-                        <MudIcon Icon="@Icons.Material.Filled.SwapHoriz" />
-                    </MudAvatar>
-                    <MudStack Spacing="0">
-                        <MudText Typo="Typo.subtitle1" Style="font-weight:600;">Movimentações</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">
-                            Entradas e saídas de estoque
-                        </MudText>
-                    </MudStack>
-                </MudStack>
+        <MudCard Elevation="0" Class="estoca-home-card">
+            <MudCardContent Class="pa-5">
+                <div class="estoca-kpi-icon tone-warning mb-4">
+                    <MudIcon Icon="@Icons.Material.Rounded.SwapHoriz" />
+                </div>
+                <MudText Typo="Typo.subtitle1" Style="font-weight:700; margin-bottom:4px;">Movimentações</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">
+                    Entradas e saídas de estoque
+                </MudText>
             </MudCardContent>
-            <MudCardActions Class="px-4 pb-3 pt-0">
+            <MudCardActions Class="estoca-home-card-footer">
                 <MudButton Href="/movimentacoes"
                            Variant="Variant.Text"
                            Color="Color.Primary"
                            Size="Size.Small"
-                           EndIcon="@Icons.Material.Filled.ArrowForward">
+                           Style="text-transform:none; font-weight:600; padding-left:0;"
+                           EndIcon="@Icons.Material.Rounded.ArrowForward">
                     Acessar
                 </MudButton>
             </MudCardActions>

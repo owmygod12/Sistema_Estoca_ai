@@ -135,6 +135,27 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<EstoqueDbContext>();
     await db.Database.EnsureCreatedAsync();
+
+    // Corrige produtos antigos cadastrados sem o registro 1:1 de Estoque (saldo zero).
+    // Idempotente: só insere para produtos que ainda não possuem estoque.
+    var produtosSemEstoque = await db.Produtos
+        .Where(p => !db.Estoques.Any(e => e.ProdutoId == p.Id))
+        .Select(p => p.Id)
+        .ToListAsync();
+
+    if (produtosSemEstoque.Count > 0)
+    {
+        foreach (int produtoId in produtosSemEstoque)
+        {
+            db.Estoques.Add(new Estoque
+            {
+                ProdutoId = produtoId,
+                QuantidadeAtual = 0,
+                UltimaAtualizacao = DateTime.Now
+            });
+        }
+        await db.SaveChangesAsync();
+    }
 }
 
 // Inicialização e Seed do Identity (Perfil Admin e Usuário padrão)

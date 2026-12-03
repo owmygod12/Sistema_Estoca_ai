@@ -1,25 +1,33 @@
 @page "/access-denied"
 @page "/Account/AccessDenied"
 
-<PageTitle>Acesso Negado - MudEstoque</PageTitle>
+<PageTitle>Acesso Negado — Estoca aí</PageTitle>
 
-<MudContainer MaxWidth="MaxWidth.Small" Class="d-flex align-center justify-center min-vh-80" Style="min-height: 80vh;">
-    <MudCard Elevation="4" Class="pa-6 rounded-lg text-center w-100" Style="max-width: 460px;">
-        <MudAvatar Color="Color.Error" Size="Size.Large" Class="mb-3 mx-auto">
-            <MudIcon Icon="@Icons.Material.Filled.GppBad" Size="Size.Large" />
-        </MudAvatar>
+<div class="estoca-auth-wrapper">
+    <MudCard Elevation="0" Class="estoca-auth-card text-center">
+        <div class="estoca-kpi-icon tone-error mx-auto mb-4" style="width:54px; height:54px; border-radius:14px;">
+            <MudIcon Icon="@Icons.Material.Rounded.GppBad" Size="Size.Large" />
+        </div>
         <MudText Typo="Typo.h5" Style="font-weight: 700;" GutterBottom="true">Acesso Negado</MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-6">
             Você não possui as permissões necessárias para acessar este recurso ou operação.
         </MudText>
 
         <MudStack Row="true" Justify="Justify.Center" Spacing="2">
-            <MudButton Variant="Variant.Outlined" Color="Color.Secondary" Href="/" StartIcon="@Icons.Material.Filled.Home">
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Secondary"
+                       Class="estoca-btn-secondary"
+                       Href="/"
+                       StartIcon="@Icons.Material.Rounded.Home">
                 Página Inicial
             </MudButton>
-            <MudButton Variant="Variant.Filled" Color="Color.Primary" Href="/login" StartIcon="@Icons.Material.Filled.Login">
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       Class="estoca-btn-primary"
+                       Href="/login"
+                       StartIcon="@Icons.Material.Rounded.Login">
                 Trocar de Conta
             </MudButton>
         </MudStack>
     </MudCard>
-</MudContainer>
+</div>

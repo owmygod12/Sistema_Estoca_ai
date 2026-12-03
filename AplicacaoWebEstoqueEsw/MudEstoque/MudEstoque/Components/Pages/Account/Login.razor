@@ -5,108 +5,114 @@
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
 
-<PageTitle>Login - MudEstoque</PageTitle>
+<PageTitle>Login — Estoca aí</PageTitle>
 
-<MudContainer MaxWidth="MaxWidth.Small" Class="d-flex align-center justify-center min-vh-80" Style="min-height: 80vh;">
-    <MudCard Elevation="4" Class="pa-6 rounded-lg w-100" Style="max-width: 460px;">
-        <MudCardHeader Class="flex-column align-center text-center pb-2">
-            <MudAvatar Color="Color.Primary" Size="Size.Large" Class="mb-3">
-                <MudIcon Icon="@Icons.Material.Filled.Inventory2" Size="Size.Large" />
-            </MudAvatar>
-            <MudText Typo="Typo.h5" Style="font-weight: 700;">MudEstoque</MudText>
-            <MudText Typo="Typo.body2" Color="Color.Secondary">Entre com suas credenciais para continuar</MudText>
-        </MudCardHeader>
-
-        <MudCardContent>
-            @if (!string.IsNullOrEmpty(_errorMessage))
-            {
-                <MudAlert Severity="Severity.Error" Variant="Variant.Filled" Class="mb-4" ShowCloseIcon="true" CloseIconClicked="() => _errorMessage = null">
-                    @_errorMessage
-                </MudAlert>
-            }
-
-            <EditForm Model="@_loginModel" OnValidSubmit="HandleLoginAsync">
-                <DataAnnotationsValidator />
-
-                <MudStack Spacing="3">
-                    <MudTextField @bind-Value="_loginModel.Email"
-                                  For="@(() => _loginModel.Email)"
-                                  Label="E-mail ou Usuário"
-                                  Variant="Variant.Outlined"
-                                  Adornment="Adornment.Start"
-                                  AdornmentIcon="@Icons.Material.Filled.Email"
-                                  Immediate="true"
-                                  Disabled="_isSubmitting" />
-
-                    <MudTextField @bind-Value="_loginModel.Password"
-                                  For="@(() => _loginModel.Password)"
-                                  Label="Senha"
-                                  Variant="Variant.Outlined"
-                                  InputType="@_passwordInputType"
-                                  Adornment="Adornment.End"
-                                  AdornmentIcon="@_passwordInputIcon"
-                                  OnAdornmentClick="TogglePasswordVisibility"
-                                  Immediate="true"
-                                  Disabled="_isSubmitting" />
-
-                    <div class="d-flex justify-space-between align-center">
-                        <MudCheckBox @bind-Value="_loginModel.RememberMe"
-                                     Label="Lembrar-me"
-                                     Color="Color.Primary"
-                                     Dense="true"
-                                     Disabled="_isSubmitting" />
-                    </div>
-
-                    <MudButton ButtonType="ButtonType.Submit"
-                               Variant="Variant.Filled"
-                               Color="Color.Primary"
-                               Size="Size.Large"
-                               FullWidth="true"
-                               Disabled="_isSubmitting"
-                               StartIcon="@(_isSubmitting ? null : Icons.Material.Filled.Login)">
-                        @if (_isSubmitting)
-                        {
-                            <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
-                            <MudText Class="ms-2">Entrando...</MudText>
-                        }
-                        else
-                        {
-                            <MudText>Entrar</MudText>
-                        }
-                    </MudButton>
-                </MudStack>
-            </EditForm>
-
-            <MudDivider Class="my-4" />
-
-            <MudPaper Class="pa-3 rounded" Elevation="0" Style="background-color: var(--mud-palette-background-grey);">
-                <MudStack Spacing="1">
-                    <div class="d-flex justify-space-between align-center">
-                        <MudText Typo="Typo.caption" Style="font-weight: 600;">Acesso Rápido (Demonstração):</MudText>
-                        <MudButton Variant="Variant.Text"
-                                   Color="Color.Primary"
-                                   Size="Size.Small"
-                                   OnClick="FillAdminCredentials">
-                            Preencher
-                        </MudButton>
-                    </div>
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">
-                        <strong>Usuário:</strong> admin@mudestoque.com | <strong>Senha:</strong> Admin@123Estoque
-                    </MudText>
-                </MudStack>
-            </MudPaper>
-
-            <div class="text-center mt-4">
-                <MudText Typo="Typo.body2" Color="Color.Secondary">
-                    Não tem uma conta?
-                    <MudLink Href="/register" Color="Color.Primary" Style="font-weight: 600;">
-                        Cadastre-se aqui
-                    </MudLink>
-                </MudText>
+<div class="estoca-auth-wrapper">
+    <MudCard Elevation="0" Class="estoca-auth-card">
+        <div class="text-center mb-5">
+            <div class="estoca-auth-logo">
+                <MudIcon Icon="@Icons.Material.Rounded.Inventory2" Size="Size.Medium" />
             </div>
-        </MudCardContent>
+            <MudText Typo="Typo.h5" Style="font-weight: 700; letter-spacing:-0.02em;">Estoca aí</MudText>
+            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mt-1">
+                Entre com suas credenciais para continuar
+            </MudText>
+        </div>
+
+        @if (!string.IsNullOrEmpty(_errorMessage))
+        {
+            <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Dense="true" Class="mb-4" ShowCloseIcon="true" CloseIconClicked="() => _errorMessage = null">
+                @_errorMessage
+            </MudAlert>
+        }
+
+        <EditForm Model="@_loginModel" OnValidSubmit="HandleLoginAsync">
+            <DataAnnotationsValidator />
+
+            <MudStack Spacing="3">
+                <MudTextField @bind-Value="_loginModel.Email"
+                              For="@(() => _loginModel.Email)"
+                              Label="E-mail ou Usuário"
+                              Variant="Variant.Outlined"
+                              Margin="Margin.Dense"
+                              Adornment="Adornment.Start"
+                              AdornmentIcon="@Icons.Material.Rounded.Email"
+                              Immediate="true"
+                              Disabled="_isSubmitting" />
+
+                <MudTextField @bind-Value="_loginModel.Password"
+                              For="@(() => _loginModel.Password)"
+                              Label="Senha"
+                              Variant="Variant.Outlined"
+                              Margin="Margin.Dense"
+                              InputType="@_passwordInputType"
+                              Adornment="Adornment.End"
+                              AdornmentIcon="@_passwordInputIcon"
+                              OnAdornmentClick="TogglePasswordVisibility"
+                              Immediate="true"
+                              Disabled="_isSubmitting" />
+
+                <div class="d-flex justify-space-between align-center">
+                    <MudCheckBox @bind-Value="_loginModel.RememberMe"
+                                 Label="Lembrar-me"
+                                 Color="Color.Primary"
+                                 Dense="true"
+                                 Disabled="_isSubmitting" />
+                </div>
+
+                <MudButton ButtonType="ButtonType.Submit"
+                           Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           Size="Size.Medium"
+                           FullWidth="true"
+                           Class="estoca-btn-primary py-2"
+                           Disabled="_isSubmitting"
+                           StartIcon="@(_isSubmitting ? null : Icons.Material.Rounded.Login)">
+                    @if (_isSubmitting)
+                    {
+                        <MudProgressCircular Class="ms-n1" Size="Size.Small" Indeterminate="true" />
+                        <MudText Class="ms-2">Entrando...</MudText>
+                    }
+                    else
+                    {
+                        <span>Entrar</span>
+                    }
+                </MudButton>
+            </MudStack>
+        </EditForm>
+
+        <MudDivider Class="my-5" />
+
+        <div class="estoca-demo-box">
+            <MudStack Spacing="1">
+                <div class="d-flex justify-space-between align-center">
+                    <MudText Typo="Typo.caption" Style="font-weight: 700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">
+                        Acesso Rápido (Demonstração)
+                    </MudText>
+                    <MudButton Variant="Variant.Text"
+                               Color="Color.Primary"
+                               Size="Size.Small"
+                               Style="text-transform:none; font-weight:600; min-width:auto; padding:2px 8px;"
+                               OnClick="FillAdminCredentials">
+                        Preencher
+                    </MudButton>
+                </div>
+                <MudText Typo="Typo.caption" Color="Color.Secondary">
+                    <strong>Usuário:</strong> admin@mudestoque.com &nbsp;|&nbsp; <strong>Senha:</strong> Admin@123Estoque
+                </MudText>
+            </MudStack>
+        </div>
+
+        <div class="text-center mt-5">
+            <MudText Typo="Typo.body2" Color="Color.Secondary">
+                Não tem uma conta?
+                <MudLink Href="/register" Color="Color.Primary" Style="font-weight: 600;">
+                    Cadastre-se aqui
+                </MudLink>
+            </MudText>
+        </div>
     </MudCard>
-</MudContainer>
+</div>
 
 @code {
     [SupplyParameterFromQuery]

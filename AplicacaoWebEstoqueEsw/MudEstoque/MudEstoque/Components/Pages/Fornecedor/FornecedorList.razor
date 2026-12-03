@@ -4,114 +4,137 @@
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 
-<PageTitle>Fornecedores — MudEstoque</PageTitle>
+<PageTitle>Fornecedores — Estoca aí</PageTitle>
 
-<MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4" Spacing="2">
-    <MudStack Spacing="0" Style="flex:1;">
-        <MudText Typo="Typo.h5">Fornecedores</MudText>
-        <MudText Typo="Typo.body2" Color="Color.Secondary">
-            Gerencie os parceiros e fornecedores de produtos da empresa.
-        </MudText>
-    </MudStack>
-    <MudButton Variant="Variant.Filled"
-               Color="Color.Primary"
-               Size="Size.Small"
-               StartIcon="@Icons.Material.Filled.Add"
-               OnClick="NovaAsync">
-        Novo fornecedor
-    </MudButton>
-</MudStack>
-
-<MudDataGrid T="Fornecedor"
-             Items="_fornecedores"
-             Loading="_carregando"
-             Hover="true"
-             Dense="true"
-             Striped="true"
-             Elevation="0"
-             Style="border: 1px solid var(--mud-palette-divider); border-radius: 8px; overflow:hidden;"
-             SortMode="SortMode.Single"
-             Filterable="false">
-
-    <Columns>
-        <PropertyColumn Property="f => f.RazaoSocial" Title="Razão Social" />
-        <PropertyColumn Property="f => f.CNPJ" Title="CNPJ" CellStyle="width:160px;" />
-        <PropertyColumn Property="f => f.Telefone" Title="Telefone" Sortable="false" CellStyle="width:140px;" />
-        <PropertyColumn Property="f => f.Email" Title="E-mail" Sortable="false" />
-        <TemplateColumn Title="Situação" Sortable="false" CellStyle="width:110px;">
-            <CellTemplate>
-                @if (context.Item.Ativo)
-                {
-                    <MudChip T="string"
-                             Color="Color.Success"
-                             Size="Size.Small"
-                             Variant="Variant.Filled"
-                             Style="height:20px; font-size:.7rem;">
-                        Ativo
-                    </MudChip>
-                }
-                else
-                {
-                    <MudChip T="string"
-                             Color="Color.Default"
-                             Size="Size.Small"
-                             Variant="Variant.Filled"
-                             Style="height:20px; font-size:.7rem;">
-                        Inativo
-                    </MudChip>
-                }
-            </CellTemplate>
-        </TemplateColumn>
-        <TemplateColumn Title="" Sortable="false" CellStyle="width:88px; text-align:right;">
-            <CellTemplate>
-                <MudTooltip Text="Editar fornecedor">
-                    <MudIconButton Icon="@Icons.Material.Outlined.Edit"
-                                   Size="Size.Small"
-                                   Color="Color.Primary"
-                                   OnClick="() => EditarAsync(context.Item)" />
-                </MudTooltip>
-                <MudTooltip Text="Excluir fornecedor">
-                    <MudIconButton Icon="@Icons.Material.Outlined.Delete"
-                                   Size="Size.Small"
-                                   Color="Color.Error"
-                                   OnClick="() => ExcluirAsync(context.Item)" />
-                </MudTooltip>
-            </CellTemplate>
-        </TemplateColumn>
-    </Columns>
-
-    <NoRecordsContent>
-        <MudStack AlignItems="AlignItems.Center" Class="py-8" Spacing="2">
-            <MudIcon Icon="@Icons.Material.Outlined.BusinessCenter"
-                     Size="Size.Large"
-                     Color="Color.Secondary"
-                     Style="font-size:3rem;" />
-            <MudText Typo="Typo.body1" Color="Color.Secondary">
-                Nenhum fornecedor cadastrado.
+<div class="estoca-page-header">
+    <div class="estoca-page-header-left">
+        <div class="estoca-header-icon">
+            <MudIcon Icon="@Icons.Material.Rounded.BusinessCenter" Size="Size.Medium" />
+        </div>
+        <div>
+            <div class="estoca-breadcrumb">
+                <a href="/">INÍCIO</a>
+                <span>/</span>
+                <span>CADASTROS</span>
+                <span>/</span>
+                <span class="estoca-breadcrumb-current">FORNECEDORES</span>
+            </div>
+            <MudText Typo="Typo.h5" Class="estoca-page-title">Fornecedores</MudText>
+            <MudText Typo="Typo.body2" Class="estoca-page-subtitle">
+                Gerencie os parceiros e fornecedores de produtos da empresa.
             </MudText>
-            <MudButton Variant="Variant.Text"
-                       Color="Color.Primary"
-                       Size="Size.Small"
-                       StartIcon="@Icons.Material.Filled.Add"
-                       OnClick="NovaAsync">
-                Cadastrar primeiro fornecedor
-            </MudButton>
-        </MudStack>
-    </NoRecordsContent>
+        </div>
+    </div>
 
-    <LoadingContent>
-        <MudStack AlignItems="AlignItems.Center" Class="py-6">
-            <MudProgressCircular Color="Color.Primary" Size="Size.Small" Indeterminate="true" />
-            <MudText Typo="Typo.body2" Color="Color.Secondary">Carregando...</MudText>
-        </MudStack>
-    </LoadingContent>
+    <div class="estoca-page-actions">
+        <MudButton Variant="Variant.Filled"
+                   Color="Color.Primary"
+                   Size="Size.Small"
+                   Class="estoca-btn-primary"
+                   StartIcon="@Icons.Material.Rounded.Add"
+                   OnClick="NovaAsync">
+            Novo fornecedor
+        </MudButton>
+    </div>
+</div>
 
-    <PagerContent>
-        <MudDataGridPager T="Fornecedor"
-                          RowsPerPageString="Por página:"
-                          InfoFormat="{first_item}-{last_item} de {all_items}" />
-    </PagerContent>
-</MudDataGrid>
+<div class="estoca-surface-card">
+    <MudDataGrid T="Fornecedor"
+                 Items="_fornecedores"
+                 Loading="_carregando"
+                 Hover="true"
+                 Dense="false"
+                 Elevation="0"
+                 Class="estoca-datagrid"
+                 SortMode="SortMode.Single"
+                 Filterable="false">
+
+        <Columns>
+            <PropertyColumn Property="f => f.RazaoSocial" Title="Razão Social" CellStyle="font-weight: 600;" />
+            <TemplateColumn Title="CNPJ" SortBy="f => f.CNPJ" CellStyle="width:175px;">
+                <CellTemplate>
+                    @if (!string.IsNullOrWhiteSpace(context.Item.CNPJ))
+                    {
+                        <span class="estoca-code-chip">@context.Item.CNPJ</span>
+                    }
+                    else
+                    {
+                        <span style="color: var(--text-muted);">—</span>
+                    }
+                </CellTemplate>
+            </TemplateColumn>
+            <PropertyColumn Property="f => f.Telefone" Title="Telefone" Sortable="false" CellStyle="width:150px; color: var(--mud-palette-text-secondary);" />
+            <PropertyColumn Property="f => f.Email" Title="E-mail" Sortable="false" CellStyle="color: var(--mud-palette-text-secondary);" />
+            <TemplateColumn Title="Situação" Sortable="false" CellStyle="width:120px;">
+                <CellTemplate>
+                    @if (context.Item.Ativo)
+                    {
+                        <span class="estoca-badge badge-success">
+                            <span class="estoca-badge-dot"></span>Ativo
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="estoca-badge badge-neutral">
+                            <span class="estoca-badge-dot"></span>Inativo
+                        </span>
+                    }
+                </CellTemplate>
+            </TemplateColumn>
+            <TemplateColumn Title="Ações" Sortable="false" CellStyle="width:100px; text-align:right;" HeaderStyle="text-align:right;">
+                <CellTemplate>
+                    <MudTooltip Text="Editar fornecedor">
+                        <MudIconButton Icon="@Icons.Material.Outlined.Edit"
+                                       Size="Size.Small"
+                                       Class="estoca-row-action action-edit"
+                                       OnClick="() => EditarAsync(context.Item)" />
+                    </MudTooltip>
+                    <MudTooltip Text="Excluir fornecedor">
+                        <MudIconButton Icon="@Icons.Material.Outlined.Delete"
+                                       Size="Size.Small"
+                                       Class="estoca-row-action action-delete"
+                                       OnClick="() => ExcluirAsync(context.Item)" />
+                    </MudTooltip>
+                </CellTemplate>
+            </TemplateColumn>
+        </Columns>
+
+        <NoRecordsContent>
+            <div class="estoca-empty-state">
+                <div class="estoca-empty-icon">
+                    <MudIcon Icon="@Icons.Material.Outlined.BusinessCenter" Size="Size.Large" />
+                </div>
+                <MudText Typo="Typo.subtitle1" Style="font-weight:600;">
+                    Nenhum fornecedor cadastrado.
+                </MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
+                    Adicione os parceiros que abastecem seu estoque.
+                </MudText>
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           Size="Size.Small"
+                           Class="estoca-btn-primary"
+                           StartIcon="@Icons.Material.Rounded.Add"
+                           OnClick="NovaAsync">
+                    Cadastrar primeiro fornecedor
+                </MudButton>
+            </div>
+        </NoRecordsContent>
+
+        <LoadingContent>
+            <MudStack AlignItems="AlignItems.Center" Class="py-8" Spacing="2">
+                <MudProgressCircular Color="Color.Primary" Size="Size.Small" Indeterminate="true" />
+                <MudText Typo="Typo.body2" Color="Color.Secondary">Carregando...</MudText>
+            </MudStack>
+        </LoadingContent>
+
+        <PagerContent>
+            <MudDataGridPager T="Fornecedor"
+                              RowsPerPageString="Por página:"
+                              InfoFormat="{first_item}-{last_item} de {all_items}" />
+        </PagerContent>
+    </MudDataGrid>
+</div>
 
 @code {
     private List<Fornecedor> _fornecedores = [];
